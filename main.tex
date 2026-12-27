@@ -1,0 +1,2143 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[textwidth=6.06in,textheight=9.0in,centering,
+  headheight=14pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{24,62,88}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true,
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdftitle={Finite-volume ends and homological dimension of discrete subgroups in higher real rank}]{hyperref}
+
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{maincor}[mainthm]{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\G}{\mathbf G}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\h}{\mathfrak h}
+\newcommand{\uu}{\mathfrak u}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Zar}{\mathrm{Zar}}
+\newcommand{\thin}{Y_{<\eps}}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\hd}{hd}
+\DeclareMathOperator{\covol}{covol}
+\DeclareMathOperator{\inj}{inj}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Span}{span}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\paper}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\setlength{\parindent}{1.36em}
+\setlength{\emergencystretch}{1.4em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\pagestyle{myheadings}
+\markboth{\small\upshape\textsc{Peiwei Wu and Qian Peng}}
+         {\small\upshape\textsc{Finite-volume ends and homological dimension}}
+
+\title{\vspace{-2.3em}Finite-volume ends and homological dimension\\
+of discrete subgroups in higher real rank}
+\author{Peiwei Wu and Qian Peng\thanks{Corresponding author. \href{mailto:pengqian@pku.edu.cn}{pengqian@pku.edu.cn}.}}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\begin{abstract}
+For a torsion-free discrete subgroup of infinite covolume in a
+connected simple real Lie group of real rank \(r\ge2\) with finite
+center, we prove that the locally symmetric quotient has either
+one end or two. The two-ended case occurs precisely for uniform
+lattices in the kernel of the modular character of a proper real
+parabolic. It is also characterized by integral homological
+dimension \(d-1\), where \(d\) is the dimension of the symmetric
+space. In the one-ended case the dimension is at most \(d-2\).
+The main geometric step recovers a lattice in a full unipotent radical
+from a finite-volume end. In rank at least three, every integral
+homology class in degree \(d-2\) can be represented arbitrarily
+far out in any prescribed thin part. In the absence of nontrivial
+adjoint unipotents, sufficiently thin parts have zero image in
+all degrees above \(d-r\) with arbitrary local coefficients.
+We also obtain the dimension bound \(d-r\) whenever the Cartan
+projections escape every bounded neighborhood of the Weyl
+translates of a single root hyperplane.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Cutting an infinite-volume locally symmetric manifold along a compact
+hypersurface can separate off a region of finite volume. In rank one
+a geometrically finite hyperbolic manifold can have several such
+cusps. In higher rank we show that even one such region, if it goes
+out to infinity, determines the structure of the entire quotient.
+
+Throughout, \(G\) is a connected noncompact simple real Lie group with
+finite center and real rank \(r\ge2\), \(K<G\) is maximal compact, and
+\(\Lambda<G\) is discrete and torsion-free. Write
+\[
+ X=G/K,\qquad d=\dim X,\qquad Y=\Lambda\backslash X .
+\]
+The manifold \(Y\) is complete, oriented and aspherical. Indeed \(X\)
+is contractible, the isotropy groups are compact, and \(G\) is connected.
+We use ordinary homology. An \emph{exterior component} is a component
+of \(Y\setminus D\) for a compact smooth domain \(D\subset Y\).
+A \emph{horospherical lattice} is a uniform lattice in the full
+unipotent radical of a proper real parabolic, with the connected lift
+of the radical understood in a finite central cover.
+
+\begin{mainthm}\label{thm:A}
+If \(Y\) has an exterior component of finite volume with noncompact
+closure, then \(\Lambda\) contains a horospherical lattice.
+The same conclusion holds if \(H_{d-1}(Y;\R)\ne0\).
+\end{mainthm}
+
+For a group \(\Gamma\) we write \(\hd_{\Z}\Gamma\) for the least \(k\)
+such that \(H_i(\Gamma;M)=0\) for all \(i>k\) and every left
+\(\Z\Gamma\)-module \(M\), allowing the value \(+\infty\).
+For a proper real parabolic \(P\), with unipotent radical \(N\) of
+Lie algebra \(\nn\), put
+\[
+ \chi_P(p)=|\det(\Ad(p)|_{\nn})|,\qquad P^1=\ker\chi_P .
+\]
+Here \(P\) denotes the full parabolic in \(G\), taking the inverse image
+from the adjoint group if necessary. The character \(\chi_P\) is the
+modular character up to inversion. Its kernel acts transitively on
+each level of the corresponding horospherical height.
+
+\begin{mainthm}\label{thm:B}
+Suppose \(\vol Y=\infty\). The following conditions are equivalent.
+\begin{enumerate}
+\item[(i)] \(Y\) has a finite-volume exterior component with noncompact closure.
+\item[(ii)] \(H_{d-1}(Y;\R)\ne0\).
+\item[(iii)] \(\Lambda\) is a uniform lattice in \(P^1\) for some proper real parabolic \(P\).
+\item[(iv)] \(\hd_{\Z}\Lambda=d-1\).
+\end{enumerate}
+In this case \(Y\) is diffeomorphic to \(\R\times F\) with \(F\) a closed
+connected aspherical manifold. One end has finite volume and the
+other infinite volume. Otherwise \(Y\) has one end and
+\(H_i(\Lambda;M)=0\) for all \(i>d-2\) and all left \(\Z\Lambda\)-modules \(M\).
+\end{mainthm}
+
+In particular, if \(Y\) is noncompact and \(\Lambda\) contains no
+horospherical lattice, then \(\hd_{\Z}\Lambda\le d-2\). Indeed
+Theorem~\ref{thm:A} rules out both a noncompact finite-volume
+quotient and case~(i). The same bound holds at infinite covolume
+when \(\Ad\Lambda\) is Zariski dense, since (iii) then fails.
+No finite generation, ambient lattice or uniform lower bound on
+injectivity radius is required.
+
+The next degree involves two distinct questions. Can a compactly
+supported integral class be moved into an arbitrarily thin region?
+What homology can such a region contribute? For \(\eps>0\) put
+\(\thin=\{y\in Y:\inj_Y(y)<\eps\}\).
+
+\begin{mainthm}\label{thm:C}
+Suppose \(r\ge3\) and \(\Lambda\) has infinite covolume.
+The group \(H_c^2(Y;\Z)\) is torsion-free and the forgetful map
+\[
+ H_c^2(Y;\Z)\longrightarrow H^2(Y;\Z)
+\]
+is zero, even when the target has torsion. For every \(\eps>0\) and
+every compact \(C\subset Y\), inclusion induces a surjection
+\[
+ H_{d-2}(\thin\setminus C;\Z)\longrightarrow H_{d-2}(Y;\Z).
+\]
+If, in addition, \(\Ad\Lambda\) contains no nonidentity unipotent, then
+\[
+ H_i(\Lambda;E)=0\qquad(i\ge d-2)
+\]
+for every \(\Lambda\)-set \(S\) and every \(\Z\Lambda\)-submodule
+\(E\subseteq\Z[S]\).
+\end{mainthm}
+
+Here \(\Z[S]\) is the free abelian group on \(S\) with the induced
+permutation action. The assertions about compactly supported
+cohomology and localization allow unipotents. A real primitive
+alone would not rule out a nonzero torsion image.
+
+\begin{maincor}\label{cor:D}
+Suppose \(r\ge3\), \(\Lambda\) has infinite covolume and
+\(\Ad\Lambda\) contains no nonidentity unipotent. If \(\Lambda\) is
+an integral Poincar\'e duality group of dimension \(m\), then
+\(\hd_{\Z}\Lambda=m\le d-3\).
+\end{maincor}
+
+\subsection{The thin part and the limit cone}
+
+In the absence of unipotents the geometric part of the proof of
+Theorem~\ref{thm:C} works through the full range of degrees above
+\(d-r\). Here we distinguish the image of thin-part homology from
+the homology of the whole quotient.
+
+\begin{mainthm}\label{thm:E}
+If \(\Ad\Lambda\) has no nonidentity unipotents, then for all
+sufficiently small \(\eps>0\), all local systems \(\mathcal E\) of
+abelian groups on \(Y\), and all \(i>d-r\), the map
+\[
+ H_i(\thin;\mathcal E|_{\thin})\longrightarrow H_i(Y;\mathcal E)
+\]
+is zero.
+\end{mainthm}
+
+For the next result write \(\mu:G\to\overline{\mathfrak a^+}\)
+for the Cartan projection to a closed Weyl chamber. The limit cone
+consists of all limits of \(t_j\mu(\gamma_j)\) with
+\(\gamma_j\in\Lambda\) and \(t_j>0\) tending to zero. It is
+\emph{regular} if its only point on the chamber walls is the origin.
+
+\begin{mainthm}\label{thm:F}
+For a restricted root \(\beta\), let \(\mathcal W_\beta\) be the union
+of the Weyl translates of \(\ker\beta\). If
+\(\operatorname{dist}(\mu(\gamma),\mathcal W_\beta)\to\infty\)
+as \(\gamma\) leaves finite subsets of \(\Lambda\), then
+\[
+ \hd_{\Z}\Lambda\le d-\max\{r,D_\beta\},\qquad
+ D_\beta=r-1+\sum_{\alpha>0,\ \alpha\perp\beta}\dim\g_\alpha .
+\]
+If this escape condition holds for every root, as it does for a
+regular limit cone, then outside type \(A_2\) we also have
+\(\hd_{\Z}\Lambda\le 5d/6\).
+\end{mainthm}
+
+The argument for Theorem~\ref{thm:F} uses Kobayashi's dimension
+comparison on a different homogeneous space. It allows unipotents.
+For type \(A_2\) we use Theorem~\ref{thm:B} instead, since the
+centralizer used in the comparison is then too small.
+
+\subsection{Comparison with earlier results}
+
+Connell, McReynolds and Wang \cite[Conjecture~1]{CMW} ask whether
+\(\hd_{\Z}\Lambda\le d-r\) for a finitely generated torsion-free
+discrete nonlattice with Zariski-dense image in the simple group.
+Their Conjecture~2 concerns finitely generated infinite-index
+subgroups of torsion-free uniform lattices. Theorem~\ref{thm:B}
+gives the proposed bound in rank two. Theorem~\ref{thm:F} gives
+it in every rank under the escape condition for one Weyl orbit
+of walls. In general the degrees
+\(d-r+1,\ldots,d-2\) still require arbitrary coefficients.
+Even in rank three, vanishing for the submodules in
+Theorem~\ref{thm:C} does not by itself give the proposed bound.
+Section~\ref{sec:limits} explains the obstruction.
+
+The rank-two homology assertion of Theorem~\ref{thm:A} and the
+rank-two bound under exclusion of horospherical lattices are due
+to Wu and Peng
+\cite[Theorem~2 and Corollary~3]{WP}. In that rank the exterior
+assertion also follows by separating two ends in infinite volume
+and using arithmeticity in finite volume. We use the property~\((T)\)
+primitive and the argument with covers and local coefficients from
+\cite[\S\S3 and 8]{WP}. The new geometric step is to recover a full
+horospherical lattice from a finite-volume exterior in a way independent
+of rank. This replaces the analysis of individual parabolic stabilizers
+in rank two. The additional integral argument begins in rank three.
+
+Xiao Wang \cite[Theorem~1.1]{XW} and Wr\'obel
+\cite[Theorem~1.1 and Corollary~1.2]{W} give uniqueness of the
+infinite-volume end in our setting, also on connected covers.
+Wang reports an announcement of Corlette on finiteness of ends
+and distinguishes this from uniqueness of the infinite-volume end
+\cite[Remark~1.4]{XW}. Ji, Li and Wang \cite[Theorem~2.2]{JLW}
+obtain a one-end or two-end alternative under equality of the spectral
+bottoms of the quotient and its universal cover. Their conclusion
+in the two-ended case describes the metric. Theorem~\ref{thm:B}
+requires no spectral equality and identifies the group in that case.
+With a uniform positive injectivity radius, disjoint balls already
+rule out a finite-volume exterior with noncompact closure, so
+uniqueness and the covering argument suffice for the dimension bound.
+Fr\k{a}czyk and Gelander \cite{FG} give embedded balls of arbitrarily
+large radius at infinite covolume, which allows collapse elsewhere.
+
+For an infinite-index subgroup \(H\) of an irreducible lattice
+\(\Gamma\), Xuyang Peng \cite[Theorem~3.4]{XP} proves vanishing for
+induced cohomology under his hypothesis (L1). The ambient group there
+is connected semisimple of real rank at least two, with finite center
+and no compact factors. This allows nonuniform lattices and products.
+His homological conclusions use a
+torsion-free \emph{uniform} ambient lattice for duality. They give the
+bound \(d-2\) for all modules and, in rank at least three, vanishing
+in degree \(d-2\) for submodules of permutation modules. His
+Proposition~3.5 gives a compactly supported primitive estimate on
+infinite covers of finite connected simplicial complexes with such
+fundamental group, in degree two when \(r\ge3\) and the second real
+homology of the universal cover vanishes. We return to its
+method in Section~\ref{sec:integral}. Also, restriction of a resolution
+in the Borel--Serre dimension theorem \cite{BSe} already gives
+\(d-2\) for subgroups of torsion-free arithmetic lattices of rational
+rank at least two. Our results apply in a simple group with no
+assumption that \(\Lambda\) embeds in a lattice, even when \(Y\)
+collapses at infinity.
+
+The natural flow of Connell, McReynolds and Wang
+\cite[Theorem~1.6 and Remark~3.2]{Flow} gives surjectivity from
+each thin part with flat coefficients in degrees \(k\ge j_X(\Lambda)\),
+where \(j_X(\Lambda)\) is their critical index. This includes our
+surjectivity assertion when \(j_X(\Lambda)\le d-2\), as recalled
+in \cite[Theorem~1.1]{CMW}. Indeed one can lower the threshold
+below the minimum injectivity radius on any prescribed compact set. Their index estimates for finitely
+generated Zariski-dense groups have different hypotheses.
+Theorem~1.4 of \cite{CMW} assumes the regular extremizer
+condition~(1), while Theorem~1.5 assumes a regular limit cone and
+excludes type \(A_2\).
+Their dimension corollaries assume a uniform positive injectivity
+radius. In \cite[Remark~3]{CMW} they ask how much homology can
+persist in arbitrarily thin regions. For groups without nontrivial
+adjoint unipotents, Theorem~\ref{thm:E} bounds that contribution
+even for a single sufficiently small threshold. With their flow it gives
+\begin{equation}\label{eq:flow}
+ \hd_{\Z}\Lambda\le\max\{d-r,j_X(\Lambda)-1\}.
+\end{equation}
+Indeed the inclusion is both surjective and zero above this maximum,
+for every module. This deduction uses the flow theorem, whereas
+Theorem~\ref{thm:F} gives a direct bound in the setting of
+\cite[Corollary~1.7]{CMW} without the injectivity radius hypothesis.
+Theorem~\ref{thm:C} uses no estimate for the critical index. Fr\k{a}czyk and Lowe
+\cite[p.~4]{FL} announce further work on homological vanishing
+in infinite volume.
+
+\subsection{How a short element leads to a full radical}
+
+In \(\SL_3(\R)\), the group \(I+\R E_{13}\) has a cyclic lattice.
+Its normalizer preserves the image line and kernel plane of \(E_{13}\).
+The unipotent radical of this normalizer is the full three-dimensional
+upper unitriangular group. A short element on the line alone gives
+no lattice points in the other two directions.
+
+Starting from a short unipotent in a finite-volume exterior,
+we enlarge its one-parameter group to a connected
+unipotent group \(U\) of maximal dimension meeting \(\Lambda\) in a
+lattice and containing the given short element. After contracting
+this lattice, every direction in the unipotent radical of the
+normalizer of \(U\) stays in the exterior. Nondivergence gives
+returns to a thick region, which is relatively compact there.
+The key is to lift the returns into the normalizer itself. They
+force a lattice in a group containing the entire radical, so
+maximality identifies \(U\) with that radical. Sections~\ref{sec:nd}--\ref{sec:short}
+make this argument precise.
+
+If there are no short unipotents, the semisimple parts of short
+logarithms give flags of toral subspaces. A flag of length \(p+1\) costs at least \(r+p\) dimensions
+in the corresponding centralizer orbit. This estimate, proved in
+Section~\ref{sec:flags}, includes compact directions. Section~\ref{sec:ends}
+then identifies the two-ended groups. We find a nontrivial
+unipotent group normalized by \(\Lambda\) and carrying a lattice. Its determinant removes
+one split direction, and equality in dimension forces a compact
+horospherical section.
+In codimension two we keep track of the section at infinity of
+a complex line bundle. A global trivialization controls its absolute
+Chern class. Moving the relative class into the thin part requires a
+cutoff that restores the prescribed section on every end.
+
+\subsection{Conventions on real groups}
+
+We may pass to the adjoint group. The finite central projection is
+proper, is injective on \(\Lambda\), and preserves \(X\). The inverse
+image of a real unipotent group is the direct product of its connected
+lift with the finite central kernel, since the unipotent group is
+simply connected. Intersecting a lifted lattice with the connected
+lift costs at most finite index. Thus the conclusion about
+horospherical lattices passes back to the original group.
+The inverse image of \(P^1\) is the kernel of the lifted character,
+and a finite central covering preserves cocompactness of the lattice
+quotient. All dimensions and the Cartan projection are unchanged.
+
+From now on write \(G=\G(\R)^0\), where \(\G\) is the adjoint
+real algebraic group. For an algebraic group \(\mathbf A\) we use
+\(\mathbf A^\circ\) for its algebraic identity component and
+\(\mathbf A(\R)^0\) for the ordinary identity component of its
+real points. Zariski closures and algebraic groups are taken over
+\(\R\) unless indicated otherwise. We use the closed adjoint matrix
+realization and identify \(\g=\Lie G\) with its image under the
+differential. For the Cartan norm at \(o=K\) and \(x=gK\) write
+\[
+ |Z|_x=\|\Ad(g^{-1})Z\|,\qquad Z\in\g .
+\]
+The norm is independent of the frame since \(K\) acts by isometries.
+
+\section{Nondivergence near the identity}\label{sec:nd}
+
+We need a bound for the time a unipotent trajectory spends at
+points with a small stabilizer element. Compactness of the remaining
+part of the trajectory will come later from the volume of the
+exterior. The question in this form goes back to Ratner, as recorded
+by Buenger and Zheng \cite[Conjecture~1.1]{BZ}. See their
+Theorems~1.1, 1.4 and 1.5 for rank-one and product cases.
+
+\begin{lemma}[Special case of Garmier {\cite{Gar}}]\label{lem:nd}
+Let \(\Gamma<G\) be discrete and \(h_t\) a one-parameter unipotent
+subgroup. For each \(\eta>0\) there is an open identity neighborhood
+\(\OO_\eta\), allowed to depend on \(\Gamma\), such that for all \(T>0\),
+\[
+ \big|\{t\in[0,T]:h_t^{-1}\Gamma h_t\cap\OO_\eta\ne\{1\}\}\big|
+ \le \eta T .
+\]
+\end{lemma}
+
+Garmier's uniform nondivergence theorem \cite{Gar} applies in
+the closed adjoint embedding to the left action on \(G/\Gamma\),
+the point \(1\Gamma\), the flow \(u(t)=h_t^{-1}\) and the interval
+\([0,T]\). Choose a neighborhood \(V\) meeting \(\Gamma\) only at
+\(1\). Time zero is a visit outside the \(V\)-thin part, and the
+stabilizer at time \(t\) is \(h_t^{-1}\Gamma h_t\). The neighborhood
+given by the cited theorem works uniformly over such actions and
+flows for fixed \(V\), representation and \(\eta\). This estimate
+requires no finite invariant measure.
+
+We give a self-contained argument for the estimate used here.
+Garmier's marking argument uses commuting families and centralizers.
+We allow the short logarithms in a span to be noncommuting. A common
+integer multiplier then takes their additive lattice back to genuine
+logarithms. This also gives the lattice comparison needed when a
+flag skips a dimension. We adapt the marking method of
+Kleinbock and Margulis~\mbox{\cite[\S4]{KM}}.
+
+\subsection{Logarithms and a common denominator}\label{sub:log}
+
+Put \(n=\dim\g\), \(p_t=\Ad(h_t^{-1})\) and
+\[
+ \Omega=\{Z\in\g:\exp Z\in\Gamma\}.
+\]
+We include all logarithms, even those of \(1\). Take \(a>0\) so
+that \(\overline B_a\) is contained in an exponential chart on which
+the matrix logarithm is principal, and the small logarithms of any
+discrete subgroup in this ball generate a nilpotent Lie algebra.
+
+For the latter assertion the strong Zassenhaus lemma
+\cite[Theorem~8.16]{Rag} puts the corresponding group elements in a
+connected nilpotent Lie subgroup. Its Zariski closure is connected
+and nilpotent, by the commutator identities. Its torus is central.
+Consequently the semisimple factors of the small matrices commute
+with one another and with all the unipotent factors. On each
+generalized eigenspace the principal logarithm is the sum of the
+principal logarithm of the scalar factor and the polynomial logarithm
+of the unipotent factor. The former logarithms retain the commutations
+by functional calculus. The latter lie in the Lie algebra of the
+unipotent radical. This proves the assertion and also shows that the
+semisimple parts of the short logarithms commute.
+
+There is an integer \(b=b(n)\ge1\) such that for every nilpotent
+Lie subalgebra \(\mathfrak v\subseteq\g\),
+\begin{equation}\label{eq:den}
+ b\,\Span_{\Z}(\Omega\cap\mathfrak v)\ \subseteq\ \Omega\cap\mathfrak v .
+\end{equation}
+To see this, choose any finite list \(Z_i\in\Omega\cap\mathfrak v\).
+First work in the simply connected nilpotent group of \(\mathfrak v\).
+Let \(D_*\) be the subgroup generated there by the \(\exp Z_i\).
+Its image under the integrating homomorphism to \(G\) lies in
+\(\Gamma\). Let \(M_j\) be the additive span over \(\Z\) of all
+bracket words in the \(Z_i\) of lengths \(j\) through \(n\), with
+\(M_j=0\) for \(j>n\). Then \([M_i,M_j]\subseteq M_{i+j}\).
+
+Replace a length-\(j\) bracket by the corresponding iterated group
+commutator, with convention \(xyx^{-1}y^{-1}\). Its logarithm has the
+given leading bracket. For an arbitrary product of integral powers of
+these commutators the logarithm is the corresponding sum of brackets
+modulo \(D^{-1}M_{j+1}\), where one may take
+\[
+ D=(n!)^3 .
+\]
+Indeed, expand powers by repetition and inversion, and truncate the
+formal exponential and logarithm in the free associative algebra at
+degree \(n\). In a term of degree \(i\le n\) the product of factorials
+in the denominator divides \(i!\) by the multinomial formula. The
+logarithm series contributes a divisor of \(n!\). The homogeneous
+Lie polynomial of degree \(i\) is recovered by left-normed bracketing
+and division by \(i\), by the Dynkin--Specht--Wever identity. This
+costs at most one more factor \(n!\), independently of the number of
+letters. The leading term assertion follows successively from the
+commutator formula.
+
+We prove \(\exp(b_jM_j)\subseteq D_*\) by downward induction, starting
+with \(b_{n+1}=1\). For \(Z\in M_j\), choose a product as above
+representing its degree-\(j\) part. Its logarithm is \(Z+E\) with
+\(DE\in M_{j+1}\). For a positive integer \(m\), the correction on
+the right has logarithm
+\[
+ \log\big(\exp(-m(Z+E))\exp(mZ)\big)
+       \in \frac{m}{D^{n+1}}M_{j+1}.
+\]
+In the truncated Baker--Campbell--Hausdorff formula the terms free of
+\(E\) cancel. Each surviving term contains a factor \(m\) and between
+one and \(n\) occurrences of \(E\). The remaining denominator divides
+\(D\) before these substitutions. With \(m=b_j=D^{n+1}b_{j+1}\)
+the correction belongs to \(D_*\). Multiplying the \(m\)-th power
+of our product by it gives \(\exp(mZ)\). Taking \(b=b_1\) and
+mapping to \(G\) proves \eqref{eq:den} without imposing global
+injectivity of the exponential map.
+
+For any vector space \(W\) spanned by elements of \(\Omega\) and
+generating a nilpotent Lie algebra, set
+\(L_W=\Span_{\Z}(\Omega\cap W)\). Apply \eqref{eq:den} in the Lie
+algebra generated by \(W\). The multiples still lie in \(W\), so
+\(b L_W\subseteq\Omega\cap W\). Since zero is isolated in \(\Omega\),
+\(L_W\) is a full lattice in \(W\) with a common positive lower bound
+\(\mu\) for the length of a nonzero vector. For two such spaces,
+\begin{equation}\label{eq:index}
+ L_{W'}\subseteq L_W\cap W'\subseteq b^{-1}L_{W'}
+       \qquad (W'\subseteq W).
+\end{equation}
+For the second inclusion multiply a vector of the intersection by \(b\).
+Equality on the left can fail. In the upper unitriangular group of
+degree three, the logarithm of an integral matrix with upper entries
+\(x,y,z\) in positions \(12,23,13\) has central coordinate \(z-xy/2\).
+The additive span meets the center in \(\tfrac12\Z\), while logarithms
+of central integral matrices give only \(\Z\).
+
+\subsection{An interval estimate}\label{sub:interval}
+
+Let \(\mathcal P\) be a finite poset with chains of at most \(l\)
+members. For each \(W\in\mathcal P\) let \(f_W\) be the Euclidean norm
+of a vector polynomial on \(\R\) of degree at most \(N\ge1\).
+Suppose \(\sup_I f_W\ge1\) for all \(W\) on a closed bounded interval
+\(I\) of positive length. For \(0<e<1\), call a point \emph{marked}
+if there is a chain \(\mathcal F\), possibly empty, such that at the
+point in question
+\begin{align*}
+ e\le f_W\le1 &\quad\text{for every } W\in\mathcal F,\\
+ f_V\ge1 &\quad\text{for every } V\notin\mathcal F
+        \text{ comparable with all of }\mathcal F .
+\end{align*}
+We claim that the unmarked subset of \(I\) has measure at most
+\(C_l e^{1/N}|I|\), with \(C_l\) depending only on \(l,N\).
+
+First, on any bounded interval \(J\) with \(\sup_J f_W>0\),
+\[
+ |\{t\in J:f_W(t)<e\sup_J f_W\}|\le C e^{1/N}|J|.
+\]
+If the set has measure \(m>0\), select \(N+1\) points in it with
+pairwise separation at least \(m/(2N+2)\). Removing a neighborhood
+of this radius at each of the first \(N\) choices leaves positive
+measure. Lagrange interpolation of the vector polynomial at these
+points, followed by the triangle inequality, gives
+\(1\le(N+1)e((2N+2)|J|/m)^N\), as required.
+
+For the induction take \(C_0=0\). At an unmarked \(x\in I\) at least
+one function is below one. Among those functions choose \(f_W\)
+maximizing the distance from \(x\) to \(\{f_W\ge1\}\) in \(\R\).
+The open interval \(J_x\) centered at \(x\) with this radius has
+length at most \(2|I|\). On its closure \(f_W\) has supremum one
+and every other function has supremum at least one. The subposet
+of elements comparable to \(W\), excluding \(W\), has chains of at
+most \(l-1\) members. At a marked point for this subposet in \(J_x\)
+with \(f_W\ge e\), adjoining \(W\) gives a marking for the original
+poset. Thus the unmarked measure in \(J_x\) is at most
+\((C_{l-1}+C)e^{1/N}|J_x|\).
+
+Cover any compact subset of the unmarked set in \(I\) by finitely
+many such intervals and discard redundant ones. The multiplicity is
+at most two, since among three intervals through a point one is
+contained in the union of the other two. All are in the concentric
+triple of \(I\). Inner regularity proves the claim with
+\(C_l=6(C_{l-1}+C)\).
+
+\subsection{Short spanning sets along a marked flag}
+
+Fix \(I=[0,T]\). Order by inclusion the nonzero spans of finite
+lists in \(\Omega\) whose members simultaneously have \(p_t\)-length
+less than \(a\) at some \(t\in I\). This poset is finite. Indeed,
+\(\bigcup_{t\in I}p_t^{-1}\overline B_a\) is compact, so the
+exponentials of its elements in \(\Omega\) take only finitely many
+values. Any accumulation point in one fiber still conjugates into
+\(\overline B_a\) at a limiting witness time. Local injectivity of
+the exponential there precludes accumulation. Each span generates
+a nilpotent Lie algebra by Section~\ref{sub:log}.
+
+For \(\rho>0\) assign to such a span the function
+\[
+ f_W(t)=\rho^{-\dim W}\covol(p_tL_W).
+\]
+It is the norm of a vector polynomial, by applying the appropriate
+exterior power of \(p_t\) to a basis wedge. Since \(p_t\) is the
+exponential of \(t\) times a nilpotent endomorphism of \(\g\), we may
+use \(N=n(n-1)\). Minkowski's first theorem and the common minimum
+\(\mu\) give \(f_W(0)\ge1\) for all sufficiently small \(\rho\),
+uniformly in \(T\). Choose \(e\) so that \(C_n e^{1/N}<\eta\).
+We will decrease \(\rho\) further using only \(n,b,e,a\).
+
+At a marked time transport \(\Omega\), the spaces and the lattices
+by \(p_t\), suppressing \(p_t\) from the notation. Adjoin \(0\)
+with covolume one at the bottom of the marking chain. Each member
+\(W\) has a spanning list of genuine logarithms in \(\Omega\cap W\)
+of length at most \(A\rho\), for \(A\) depending only on \(n,b,e\).
+We prove this successively along the chain.
+
+Suppose \(W'\) immediately precedes \(W\) and already has such a
+list with bound \(A'\rho\), starting with \(A'=0\). Put
+\(j=\dim W'\), \(k=\dim W-j\) and \(I'=L_W\cap W'\).
+By \eqref{eq:index}, \([I':L_{W'}]\le b^j\). The orthogonal
+projection \(P\) of \(L_W\) off \(W'\) is a lattice of dimension \(k\),
+and
+\begin{equation}\label{eq:proj}
+ \covol P
+ =\frac{\covol L_W}{\covol I'}
+ =\frac{[I':L_{W'}]\covol L_W}{\covol L_{W'}}
+ \le b^j e^{-1}\rho^k .
+\end{equation}
+For \(k=1\) this bounds the generator. For \(k>1\) we claim that
+every nonzero \(p\in P\) has length at least \(\rho/b\).
+Otherwise lift a shorter \(p\) to \(v\in L_W\). By rounding its
+coordinates along \(j\) independent vectors of the predecessor list
+and subtracting integral combinations, we can arrange
+\(\|v\|\le\|p\|+jA'\rho\). These vectors need only span \(W'\)
+over \(\R\). Now \(bv\in\Omega\) and \(\|bv\|<a\) for small \(\rho\).
+The same time witnesses the short predecessor list and \(bv\), so
+\(W''=W'+\R v\) belongs to the poset. It lies strictly between
+\(W'\) and \(W\), yet
+\[
+ f_{W''}\le f_{W'}\,\frac{b\|p\|}{\rho}<1
+\]
+because \(L_{W''}\) contains \(L_{W'}+\Z bv\). This contradicts
+the nonmember condition.
+
+Minkowski's second theorem applied to \eqref{eq:proj} and the lower
+bound on the first \(k-1\) minima now gives \(k\) independent vectors
+of \(P\) of lengths at most \(C(n,b,e)\rho\). This also covers \(k=1\).
+Lift, round as above, and multiply by \(b\). Together with the
+predecessor list this gives the claimed bound with
+\(\max\{A',b(C(n,b,e)+nA')\}\). There are at most \(n\) steps.
+Hence \(\rho\) can be chosen at the outset so that all the required
+lists are shorter than \(a\), independently of the time and of \(T\).
+
+\begin{proof}[Conclusion of the proof of Lemma~\ref{lem:nd}]
+If \(0\ne v\in\Omega\) has length less than \(e\rho\) at a marked
+time, take the largest chain member \(W'\) not containing \(v\),
+allowing \(0\). All higher members contain \(v\). By the short list
+just obtained, \(W'+\R v\) belongs to the poset, is comparable to
+the whole chain, and has normalized covolume at most
+\(f_{W'}\|v\|/\rho<e\). This violates the lower bound for members
+if it is the next member, and the nonmember condition otherwise.
+Thus \(\OO_\eta=\exp B_{e\rho}\) works by Section~\ref{sub:interval}.
+\end{proof}
+
+\section{Returns in the normalizer of a unipotent group}\label{sec:norm}
+
+Let \(\mathbf U\) be a nontrivial connected real unipotent algebraic
+subgroup of \(\G\), and put \(U=\mathbf U(\R)\). Our notation for its
+normalizer and radical is
+\begin{equation}\label{eq:normalizer}
+ \mathbf H=N_{\G}(\mathbf U)^\circ,\quad H=\mathbf H(\R)^0,
+ \qquad \mathbf R=R_u(\mathbf H),\quad R=\mathbf R(\R).
+\end{equation}
+Thus \(H=N_G(U)^0\) in the Lie group topology. A unipotent group
+in characteristic zero is identified with its Lie algebra by
+polynomial exponential and logarithm. In particular \(U,R\) are
+connected, \(U\subseteq R\), and connected Lie subgroups of \(R\)
+are the real points of algebraic subgroups. We use corresponding
+lower-case Fraktur letters for Lie algebras.
+
+If a sequence returns modulo a discrete subgroup of \(H\), the
+Levi projections of the returning elements can approach each other
+without being equal. The next two lemmas explain why this ambiguity
+leaves no torus factor when there are returns in every direction of
+\(R\).
+
+\begin{lemma}\label{lem:torus}
+No positive-dimensional real algebraic torus in \(\mathbf H\)
+centralizes \(\mathbf R\).
+\end{lemma}
+
+\begin{proof}
+Suppose such a torus \(\mathbf S\) exists. Decompose
+\(\g=\g_0\oplus M\) into its zero-weight space and the sum of its
+nonzero weight spaces, taking the conjugation-stable sums over
+\(\C\) back to \(\R\). The summands are mutually orthogonal and
+nondegenerate for the Killing form. Faithfulness gives \(M\ne0\).
+Since \(\uu\subseteq\rr\) has weight zero,
+\begin{equation}\label{eq:fixed}
+ M^U=M\cap\h .
+\end{equation}
+Indeed \([M,\uu]\subseteq M\), so normalizing \(\uu\) on this
+summand forces centralization.
+
+Choose an algebraic Levi subgroup containing \(\mathbf S\), working
+over \(\C\) if necessary by Levi decomposition and conjugacy for
+reductive subgroups in characteristic zero. Since \(\rr\) has weight
+zero, the complexification of the right side of \eqref{eq:fixed}
+is the nonzero-weight part of this Levi algebra. The restriction of
+the Killing form of \(\g_{\C}\) to the Levi algebra is nondegenerate.
+Indeed it is the trace form of a faithful algebraic representation.
+On a compact real form obtained from a maximal compact subgroup one
+can choose an invariant Hermitian metric, so the trace form there is
+negative definite, including on the center. Opposite weights pair
+perfectly. Hence \(M^U\) is nondegenerate.
+
+Its orthogonal complement in \(M\) is \(U\)-invariant. If nonzero
+it contains a nonzero \(U\)-fixed vector by unipotence, contradicting
+nondegeneracy. Thus \(U\) centralizes \(M\). The Lie algebra generated
+by \(M\) is an ideal, since \(\g_0\) normalizes \(M\). Real simplicity
+makes it all of \(\g\), contradicting \(U\ne1\) in the adjoint group.
+\end{proof}
+
+\begin{lemma}\label{lem:returns}
+Let \(D<H\) be discrete. Suppose that for every \(Z\in\rr\) there
+are \(t_i\to+\infty\) and \(\delta_i\in D\) such that
+\(\delta_i\exp(t_i Z)\) stays in a compact subset of \(H\).
+Then there is a connected unipotent subgroup \(V\) of \(H\)
+containing \(R\) for which \(D\cap V\) is a uniform lattice in \(V\).
+\end{lemma}
+
+\begin{proof}
+Choose a real algebraic Levi complement \(\mathbf L\) of \(\mathbf H\).
+Write \(\pi:\mathbf H\to\mathbf L\) for the projection, also denoting
+its restriction \(H\to L=\mathbf L(\R)^0\) by \(\pi\). Throughout the
+proof, boundedness in a real group means relative compactness.
+
+\smallskip
+\noindent\emph{A single nilpotent subgroup.}
+There is an identity neighborhood \(O\subset L\) such that
+\[
+ D_0=\langle\delta\in D:\pi(\delta)\in O\rangle
+\]
+is nilpotent. Filter the adjoint representation space by first taking
+\(R\)-invariants, then taking invariants successively on the quotients.
+Unipotence exhausts the space, normality makes the filtration
+\(H\)-invariant, and reductivity gives an \(\mathbf L\)-invariant
+splitting. The matrices of \(H\) are block upper triangular with
+block diagonal part given by \(\pi\).
+
+Choose \(O\) so that the corresponding block diagonal matrices lie
+in a Zassenhaus neighborhood in the full general linear group.
+For any finite list of the indicated generators, conjugation by a
+single block scalar matrix shrinks all strictly upper blocks into
+that neighborhood while preserving the diagonal. For example, with
+blocks indexed by \(j\) use scalars \(t^{-j}\) as \(t\downarrow0\).
+The conjugate subgroup is discrete in the general linear group,
+since the original representation is a closed embedding.
+By \cite[Theorem~8.16]{Rag} this list generates a nilpotent group
+of class bounded by the dimension of the ambient matrix group.
+Every commutator of words involves just a finite list, so the
+uniform class bound holds for \(D_0\).
+
+This argument used only that \(\mathbf H\) is a connected linear
+algebraic group and that \(\pi\) is projection modulo its unipotent
+radical. For later use, the ordinary identity component of
+\(\overline{\pi(D)}\) is nilpotent in this generality. Indeed the
+closure of \(\pi(D_0)\) satisfies the same commutator identities and
+contains an identity neighborhood in \(\overline{\pi(D)}\).
+
+Put
+\[
+ \mathbf F=(\overline{D_0}^{\,\Zar})^\circ,\qquad
+ \Delta=D_0\cap\mathbf F(\R).
+\]
+Here the component is algebraic. The commutator identities pass to
+the closure. The finitely many algebraic components show that
+\(\Delta\) has finite index in \(D_0\) and is Zariski dense in
+\(\mathbf F\). We keep \(\mathbf F\) and \(\Delta\) fixed for all \(Z\).
+
+For a given \(Z\), the projected returns \(\pi(\delta_i)\) are bounded.
+Pass to a convergent subsequence. Left multiplication by the inverse
+of one fixed sufficiently late \(\delta_j\) puts the projections of
+all later terms in \(O\), preserving boundedness of the return
+products. Pass to a single left coset of \(\Delta\) in \(D_0\)
+and multiply on the left by the inverse of a fixed representative.
+We may thus take every \(\delta_i\) in \(\Delta\). No discreteness of
+\(\pi(D)\) is required.
+
+\smallskip
+\noindent\emph{Removing the Levi projection.}
+The connected nilpotent algebraic group \(\mathbf F\) is the direct
+product of a central torus \(\mathbf S\) and its unipotent radical
+\(\mathbf V\). Set \(V=\mathbf V(\R)\) and write
+\(\delta_i=s_i v_i\) accordingly. In the fixed closed algebraic image
+\(\pi(\mathbf F)\) the images of these factors are again the torus
+and the unipotent radical. The two factor projections are regular
+there, so \(\pi(s_i)\) and \(\pi(v_i)\) are separately bounded.
+The restriction to \(\mathbf S\) is an isomorphism onto its image
+because the kernel of \(\pi\) is unipotent. Hence \(s_i\) is bounded.
+Lift \(\pi(v_i)\) to a bounded sequence \(w_i\in V\) by taking
+logarithms, applying a linear right inverse on the image of the Lie
+algebra, and exponentiating. Then
+\begin{equation}\label{eq:remove}
+ \begin{aligned}
+ f_i&=w_i^{-1}s_i^{-1}\delta_i\in V\cap R,\\
+ f_i\exp(t_iZ)&=w_i^{-1}s_i^{-1}\big(\delta_i\exp(t_iZ)\big)
+                 \quad\text{is bounded in }R .
+ \end{aligned}
+\end{equation}
+This use of real points does not assume that \(\mathbf F(\R)\)
+is connected. Its unipotent factor \(V\) is connected and lies in \(H\).
+
+\smallskip
+\noindent\emph{Polynomial coordinates transverse to \(V\cap R\).}
+Let \(F_0=V\cap R\). We do not know that \(F_0\) is normal in \(R\).
+Extend \(\Lie F_0\) to \(\rr\) by a flag of subalgebras, each an
+ideal of codimension one in the next. Indeed, the first term of the
+upper central series not contained in a proper subalgebra supplies
+a vector outside it normalizing it. With \(X_1,\ldots,X_m\) the
+successive added vectors, every element of \(R\) has unique coordinates
+\[
+ f\exp(x_1 X_1)\cdots\exp(x_m X_m),\qquad f\in F_0.
+\]
+Projecting to the last one-dimensional quotient determines \(x_m\).
+Removing the last exponential on the right and repeating proves,
+by the finite Baker--Campbell--Hausdorff formula, that the \(x_j\)
+are polynomial in logarithmic coordinates. They are unchanged under
+left multiplication by \(F_0\). On \(\exp(tZ)\) they are therefore
+polynomials in \(t\) bounded along \(t_i\to\infty\) by
+\eqref{eq:remove}. They vanish at zero, hence identically.
+It follows that \(Z\in\Lie F_0\).
+
+Since \(Z\) was arbitrary, \(R\subseteq V\). As \(R\) is Zariski
+dense in \(\mathbf R\), the central torus \(\mathbf S\) centralizes
+\(\mathbf R\). Lemma~\ref{lem:torus} makes \(\mathbf S\) trivial.
+Thus \(\Delta\) is a Zariski-dense discrete subgroup of the real
+unipotent group \(V\). By the Malcev hull theorem
+\cite[Theorem~2.10]{Rag}, it is uniform in a connected subgroup
+of \(V\). That subgroup is algebraic in exponential coordinates,
+hence equals \(V\). The discrete overgroup \(D\cap V\) is uniform
+as well.
+\end{proof}
+
+\section{A short unipotent in a finite-volume exterior}\label{sec:short}
+
+We first record two facts relating stabilizers to volume. If
+\(\OO\) is an open identity neighborhood in \(G\), the open set
+\[
+ \bigcup_{j\ge1}\{a\in G:a^j\in\OO\}
+\]
+contains \(K\), by recurrence of powers in a compact group.
+Properness of \(G\to X\) therefore gives \(u>0\) such that every
+element moving \(o\) less than \(2u\) lies in this union.
+Torsion-freeness and the displacement formula for the injectivity
+radius imply
+\begin{equation}\label{eq:power}
+ g^{-1}\Lambda g\cap\OO=\{1\}\quad\Longrightarrow\quad
+ \inj_Y(\Lambda gK)\ge u .
+\end{equation}
+Also, if \(E\) is a finite-volume exterior component, then for each
+\(u>0\) its subset with injectivity radius at least \(u\) is relatively
+compact in \(Y\). Otherwise completeness and compactness of the
+boundary would give a separated sequence escaping the boundary, with
+pairwise disjoint embedded balls of one fixed positive radius in \(E\).
+Each has the same positive volume.
+
+Fix such an \(E\). There is \(\tau>0\) so that for every lift \(x\)
+of a point of \(\partial E\),
+\begin{equation}\label{eq:boundary}
+ \exp Z\in\Lambda,\quad |Z|_x<\tau\quad\Longrightarrow\quad Z=0 .
+\end{equation}
+Indeed the frames modulo \(\Lambda\) above the compact boundary form
+a compact set, with representatives in finitely many relatively compact
+charts. Use discreteness and local injectivity of the exponential.
+
+\begin{proposition}\label{prop:short}
+Suppose a point \(x\) over \(E\) and a nonidentity unipotent
+\(\lambda\in\Lambda\) satisfy \(|\log\lambda|_x<\tau\), with the
+nilpotent logarithm. Then \(\Lambda\) contains a horospherical lattice.
+\end{proposition}
+
+\begin{proof}
+Among connected unipotent subgroups containing \(\lambda\) and
+meeting \(\Lambda\) in a lattice, choose one, \(U\), of largest
+dimension. The one-parameter group through \(\lambda\) provides a
+starting choice. Write \(k=\dim U\) and
+\[
+ L=\Span_{\Z}\log(\Lambda\cap U)\subseteq\uu .
+\]
+It is a full additive lattice by \cite[Theorem~2.12]{Rag}. Equivalently,
+the logarithms span by Zariski density in \(U\), and
+\eqref{eq:den} gives discreteness. In particular
+\(bL\subseteq\log(\Lambda\cap U)\).
+
+\smallskip
+\noindent\emph{Contracting the lattice without leaving \(E\).}
+By the Borel--Tits theorem \cite{BT,CF}, \(U\) is contained in the
+unipotent radical of a proper real parabolic. Taking a minimal
+parabolic inside it gives a minimal radical \(N\) containing \(U\).
+At \(x=gK\), choose a maximal split torus of this minimal parabolic
+adapted to the Cartan involution at \(x\). This is possible by
+transporting \(x\) to \(o\) and using transitivity of \(K\) on minimal
+parabolics. An interior expanding ray \(a_s\) for \(N\) satisfies
+\[
+ |Z|_{a_s x}\le \exp(-cs)|Z|_x
+ \qquad (Z\in\nn,\ s\ge0)
+\]
+for some \(c>0\), by orthogonality of the restricted root spaces.
+In particular \(\log\lambda\) remains short along the entire ray.
+By \eqref{eq:boundary} the projected ray stays in \(E\). This is
+why we retained the given element in choosing \(U\).
+
+Far along the ray choose \(g_0=a_s g\) so that
+\(\covol(\Ad(g_0^{-1})L)\) is small enough for Minkowski's first
+theorem to give a nonzero vector shorter than \(\tau/b\) in every
+Euclidean lattice of that dimension and covolume. Take \(H,R\) from
+\eqref{eq:normalizer}. For \(h\in R\), the map \(\Ad(h^{-1})\)
+preserves \(\uu\) with determinant one. Thus in \(\Ad(g_0^{-1})\uu\)
+we have
+\begin{equation}\label{eq:constant}
+ \covol\big(\Ad(g_0^{-1}h^{-1})L\big)
+       =\covol\big(\Ad(g_0^{-1})L\big).
+\end{equation}
+Multiplying a short nonzero vector by \(b\) gives the logarithm of
+a genuine nonidentity element in the transported group. There is
+therefore a short logarithm at every \(hg_0K\). It may depend on
+\(h\). Connectedness of \(R\) and \eqref{eq:boundary} keep the
+entire projected orbit in \(E\).
+
+\smallskip
+\noindent\emph{Lifting the returns.}
+Fix \(Z\in\rr\) and write \(h_t=\exp(tZ)\).
+Lemma~\ref{lem:nd}, with \(\eta=1/2\), gives \(t_i\to+\infty\)
+such that \(g_0^{-1}h_{t_i}^{-1}\Lambda h_{t_i}g_0\) meets a fixed
+identity neighborhood only at \(1\). Here we conjugate the
+neighborhood by \(g_0^{-1}\). Put \(h_i=h_{t_i}\).
+By \eqref{eq:power} the points \(\Lambda h_i g_0K\) have injectivity
+radius bounded below. Relative compactness of this part of \(E\)
+and compactness of the frame fiber give \(\gamma_i\in\Lambda\) with
+\(c_i=\gamma_i h_i g_0\) in a fixed compact subset of \(G\).
+
+These are returns modulo \(\Lambda\). To get returns in \(H\),
+consider the identity
+\begin{equation}\label{eq:moving}
+ \Ad(\gamma_i)L
+   =\Ad(c_i)\Ad(g_0^{-1}h_i^{-1})L,\qquad c_i=\gamma_i h_i g_0 .
+\end{equation}
+The right side and \eqref{eq:constant} bound the covolumes from
+above in the moving spans. On the left, \(b\Ad(\gamma_i)L\)
+exponentiates into \(\Lambda\). Isolation of zero among its
+logarithms bounds the minima from below. Minkowski's second theorem
+now gives \(k\) independent vectors of uniformly bounded norm in
+each lattice.
+
+Their multiples by \(b\) are \emph{nilpotent} logarithms in a fixed
+compact set. They take only finitely many values, since their
+exponentials belong to a finite subset of \(\Lambda\) and unipotent
+matrices have unique nilpotent logarithms. Thus only finitely many
+spaces \(\Ad(\gamma_i)\uu\) occur. On a subsequence of equal spans,
+left multiplication by one fixed \(\gamma_j^{-1}\) puts the elements
+in \(N_G(U)\). This normalizer has finitely many real components.
+Taking one component and applying a second fixed inverse on the left
+gives \(\delta_i\in\Lambda\cap H\) with \(\delta_i h_i\) relatively
+compact in \(H\).
+
+\smallskip
+\noindent\emph{Identifying the radical.}
+Lemma~\ref{lem:returns} with \(D=\Lambda\cap H\) gives a connected
+unipotent \(V\supseteq R\supseteq U\) with \(\Lambda\cap V\) a
+lattice. Maximality forces \(V=R=U\). The canonical parabolic
+construction of Borel and Tits \cite{BT}, in the normalizer form of
+\cite[pp.~177--178]{CF}, gives a proper real parabolic \(\mathbf P\)
+with \(\mathbf U\subseteq R_u(\mathbf P)\) and
+\(N_{\G}(\mathbf U)\subseteq\mathbf P\). The latter inclusion follows
+from functoriality and self-normalization of parabolics.
+If \(U\) were proper in \(R_u(\mathbf P)(\R)\), its connected
+normalizer there would strictly contain it by the nilpotent
+normalizer condition. But this normalizer lies in
+\(H\cap R_u(\mathbf P)(\R)\), whose identity component is contained
+in \(R\) by normality and unipotence. This contradicts \(R=U\).
+Hence \(U\) is the full radical.
+\end{proof}
+
+\section{Flags of commuting semisimple directions}\label{sec:flags}
+
+On a region with small stabilizer elements but no small unipotents,
+the semisimple parts of logarithms give an equivariant map to a
+complex of flags. Each successive
+space in a flag must compensate for one more simplicial dimension.
+The following estimate makes this precise for the full stabilizer.
+
+Call \(T\subseteq\g\) \emph{toral} if it is a real vector subspace of
+commuting semisimple elements. Write
+\(\mathbf S=\overline{\exp T}^{\,\Zar}\). Simultaneous diagonalization
+over \(\C\) and connectedness of \(\exp T\) make \(\mathbf S\) an
+algebraic torus. We have \(\dim\mathbf S\ge\dim T\) and
+\(Z_G(T)=Z_G(\mathbf S)\). The normalizer
+\(N_G(T)=\{g\in G:\Ad(g)T=T\}\) normalizes \(\mathbf S\).
+
+\begin{lemma}\label{lem:loss}
+For \(T\ne0\) toral, there is a contractible totally geodesic orbit
+of \(Z_G(T)^0\) in \(X\), preserved by \(N_G(T)\), of dimension at most
+\[
+                 d-r-\dim T+1 .
+\]
+Any torsion-free discrete subgroup of \(N_G(T)\) has a classifying
+space of at most the corresponding dimension.
+\end{lemma}
+
+\begin{proof}
+Choose a basepoint so that the split part of the torus has Lie
+algebra in \(\p\) and the compact part lies in \(K\), for the Cartan
+decomposition \(\g=\mathfrak k\oplus\p\) there. Indeed, place the
+split part in a maximal split torus with Lie algebra in \(\p\),
+then conjugate the compact part into the maximal compact of the
+reductive split centralizer. Write \(s,c\) for the dimensions of the
+split and compact parts, so \(s+c=\dim\mathbf S\).
+The torus is stable under the Cartan involution \(\theta\). The orbit
+of \(Z_G(T)^0\) through the basepoint is the exponential of
+\(\p\cap\Lie Z_G(T)\) by the Cartan decomposition. It is contractible
+and totally geodesic. We estimate its codimension.
+
+\smallskip
+\noindent\emph{Compact torus.}
+If \(s=0\), the compact torus acts infinitesimally faithfully on
+\(\p\), since \(\p\) generates \(\g\). Choose \(c-1\) independent
+rotation weights there. The identity component of their common
+kernel is a circle. Its fixed tangent space contains the chosen
+\(c-1\) rotation planes and the fixed space of the whole torus,
+in direct sum. It is tangent to a proper totally geodesic submanifold.
+By the index theorem of Berndt and Olmos \cite[Theorem~1.1]{BO}
+its codimension is at least \(r\), since \(X\) is irreducible
+(the point case is immediate). Thus the loss for the whole torus
+is at least \(r+2(c-1)\).
+
+\smallskip
+\noindent\emph{A nontrivial split part.}
+Suppose \(s>0\). Take a maximal split Lie algebra \(\mathfrak a\)
+containing the split part and a closed chamber containing a generic
+element of that part. Its vanishing restricted roots are exactly
+those vanishing on the split part. The centralizer is the Levi of a
+proper parabolic. Write \(q\ge s\) for the dimension of its split
+center, so there are \(q\) omitted simple roots. Let \(\nn\) denote
+the nilradical of the parabolic. The tangent space \(W\) fixed by
+the split part has codimension \(m=\dim\nn\) in \(\p\), since each
+opposite pair outside the Levi contributes the dimension of its
+positive root space.
+
+Let \(c_0\) be the dimension of the kernel of the compact torus
+action on \(W\). The action costs at least \(2(c-c_0)\) dimensions
+in \(W\). The kernel fixes \(\mathfrak a\subset W\) pointwise, so
+it preserves each individual restricted root space in \(\nn\).
+It acts infinitesimally faithfully there. Indeed, any Levi Lie
+algebra element killing \(\nn\) kills the opposite radical by the
+Killing pairing. The two radicals generate an ideal, since the Levi
+normalizes them and the three spaces span \(\g\). Simplicity forces
+the element to be zero.
+
+There are at least \(q+r-1\) positive roots in \(\nn\). Start with
+the \(q\) omitted simple roots. Fix one of them and grow a connected
+set of simple roots from it, adding one neighbor at a time until the
+whole diagram is reached. At each step the sum over the set is a
+root, since the newly added root pairs negatively with the preceding
+sum. Irreducibility and the root string rule thus supply \(r-1\)
+distinct nonsimple roots, also in type \(BC_r\). Counting rotation
+planes separately on the root spaces, with
+\(m_\alpha=\dim\g_\alpha\), gives
+\begin{equation}\label{eq:weights}
+ c_0\le\sum_{\g_\alpha\subseteq\nn}\lfloor m_\alpha/2\rfloor
+ \le\sum_{\g_\alpha\subseteq\nn}(m_\alpha-1)
+ \le m-q-r+1 .
+\end{equation}
+Thus the total loss is at least
+\(m+2(c-c_0)\ge r+s+c-1\), as required.
+
+\smallskip
+\noindent\emph{The full normalizer.}
+The algebraic normalizer of \(\mathbf S\) is \(\theta\)-stable.
+For \(g\in N_G(T)\), the matrix \(a=\theta(g)^{-1}g=g^*g\) in
+the adjoint realization is positive self-adjoint and normalizes
+\(\mathbf S\). All real powers \(a^t\) lie in this normalizer.
+Indeed, evaluating any defining polynomial on \(a^t\) gives a finite
+sum of powers \(\lambda^t\) with distinct positive bases, after
+like terms are combined. Vanishing at all nonnegative integers
+forces every coefficient to vanish by the Vandermonde determinant.
+The path \(a^t\) thus lies in the ordinary identity component of
+the normalizer, which centralizes the torus since its automorphisms
+act discretely on the character lattice. In particular \(a^{1/2}\)
+lies in \(Z_G(T)^0\). The remaining polar factor \(ga^{-1/2}\)
+fixes the basepoint and normalizes the connected centralizer. This
+proves invariance of the orbit. The action there of a torsion-free
+discrete subgroup is proper and free by compact isotropy. The orbit
+quotient is the desired classifying space.
+\end{proof}
+
+\begin{lemma}\label{lem:flags}
+Take a sufficiently small open \(K\)-conjugation-invariant identity
+neighborhood \(\OO\) in \(G\). Let \(B\subseteq Y\) be open and
+suppose that at each lift \(gK\) over \(B\), the intersection
+\(g^{-1}\Lambda g\cap\OO\) contains a nonidentity element but no
+nonidentity unipotent. For every local system \(\mathcal E\) on
+\(Y\), inclusion induces the zero map
+\[
+ H_i(B;\mathcal E|_B)\longrightarrow H_i(Y;\mathcal E)
+                    \qquad(i>d-r).
+\]
+\end{lemma}
+
+\begin{proof}
+Choose \(\OO\) relatively compact inside the logarithm neighborhood
+of Section~\ref{sub:log}. On the inverse image \(\widetilde B\)
+of \(B\) use the equivariant open cover
+\[
+ W_\gamma=\{gK\in\widetilde B:g^{-1}\gamma g\in\OO\},
+       \qquad 1\ne\gamma\in\Lambda .
+\]
+Compact sets of lifts admit compact sets of frames over them, so only
+finitely many \(\gamma\) occur locally. Distances to the complements
+in \(\widetilde B\), truncated at one and normalized by their sum,
+give an equivariant map to the nerve.
+
+To a nonempty simplex assign the real span of the semisimple parts of
+the principal logarithms of its elements in the original coordinates.
+A witness frame gives the logarithms by conjugation. Similarity
+invariance of the principal logarithm makes the result independent
+of the witness. The additive Jordan parts belong to the algebraic
+Lie algebra. The semisimple parts commute by Section~\ref{sub:log}
+and are nonzero since unipotents are excluded in \(\OO\).
+Thus the span is toral. These spans are nested under inclusion
+and conjugate equivariantly. The barycentric subdivision of the nerve
+therefore maps simplicially, allowing repetitions, to the order
+complex \(\TT\) of nonzero toral subspaces. We use the weak topology
+on the realizations. The composite \(\phi:\widetilde B\to\TT\) is
+continuous by local finiteness of the cover.
+
+This gives a factorization of inclusion
+\[
+ B\longrightarrow \Lambda\backslash(X\times\TT)
+   \longrightarrow Y,\qquad [x]\longmapsto[x,\phi(x)]\longmapsto[x].
+\]
+Filter the middle space by the skeleta of \(\TT\). Use the pullback of
+\(\mathcal E\) from \(Y\) and denote its fiber by the
+\(\Z\Lambda\)-module \(M\). The homology spectral sequence has first page
+\begin{equation}\label{eq:flags}
+ E^1_{p,j}=\bigoplus_{[\sigma^p]} H_j(\Lambda_\sigma;M),
+\end{equation}
+where the sum is over orbits of \(p\)-simplices. Indeed, a flag
+stabilizer fixes its simplex pointwise. Using a lifted locally finite
+triangulation of \(Y\) in the first factor and product cells, each
+relative orbit contributes the chains of \(\Lambda_\sigma\backslash X\)
+with the restricted local system, shifted by \(p\). The filtration is bounded in dimension.
+
+A strict flag of \(p+1\) spaces ends at a \(T\) of dimension at least
+\(p+1\), and \(\Lambda_\sigma\subseteq N_G(T)\).
+Lemma~\ref{lem:loss} bounds the dimension of its classifying space
+by \(d-r-p\). All terms of total degree greater than \(d-r\) vanish
+on \eqref{eq:flags}. The factorization proves the claim without
+transfer from any finite-index subgroup.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}]
+Choose \(\OO\) as in Lemma~\ref{lem:flags}. By \eqref{eq:power},
+every frame over \(\thin\) has a nonidentity element in the indicated
+intersection for all sufficiently small \(\eps\). The lemma applies
+with \(B=\thin\). The choice of \(\eps\) is independent of the coefficients.
+\end{proof}
+
+\section{Exterior components and arbitrary coefficients}\label{sec:ends}
+
+\subsection{Finite-volume exteriors}
+
+\begin{proof}[Proof of the exterior assertion of Theorem~\ref{thm:A}]
+Let \(E\) have finite volume and noncompact closure. If \(Y\) has
+finite volume, \(\Lambda\) is a nonuniform lattice. Higher-rank
+arithmeticity and the lattice in the unipotent radical of a proper
+rational parabolic give the assertion, as recalled in
+\cite[Remark~1.2 and \S1.2]{BM}. This case requires separate
+attention since the boundary of a sole end may be zero in ordinary
+homology.
+
+Suppose \(\vol Y=\infty\). The boundary collars of a compact smooth
+domain give only finitely many exterior components, so there is
+another one of infinite volume. Assume for a contradiction that
+\(\Lambda\) contains no horospherical lattice. Choose \(\OO\) as in
+Lemma~\ref{lem:flags}, small enough that the logarithm of every
+member has norm less than the threshold \(\tau\) of
+\eqref{eq:boundary} for \(E\). On unipotents this logarithm is the
+nilpotent logarithm. By Proposition~\ref{prop:short}, over \(E\)
+there is no nonidentity unipotent in \(g^{-1}\Lambda g\cap\OO\).
+By \eqref{eq:power} and relative compactness of the thick subsets of
+\(E\), the intersection contains a nonidentity element off a compact
+set \(C\subset Y\). Hence \(B=E\setminus C\) satisfies
+Lemma~\ref{lem:flags}.
+
+Choose \(\chi\in C_c^\infty(Y)\) equal to one near
+\(C\cup\partial E\). Define
+\[
+ f(y)=\begin{cases}
+ 1-\chi(y) & y\in E,\\
+ 0 & y\notin E.
+ \end{cases}
+\]
+Then \(df\) has compact support in \(B\). Its extension gives a
+nonzero class in \(H_c^1(Y;\R)\), since no constant shift of \(f\)
+is compactly supported on the two escaping components. By naturality
+of Poincar\'e duality for open inclusions,
+\(H_{d-1}(B;\R)\to H_{d-1}(Y;\R)\) has nonzero image. This contradicts
+Lemma~\ref{lem:flags}.
+\end{proof}
+
+\subsection{A primitive and separation on covers}\label{sub:primitive}
+
+We recall the property~\((T)\) argument of Wu--Peng \cite[\S3]{WP}.
+Every smooth compactly supported closed real one-form \(\alpha\)
+on \(Y\) has a smooth square-integrable primitive. The same holds
+on every connected cover, since it too is a quotient of \(X\) by a
+torsion-free discrete subgroup of \(G\).
+
+Write \(Z=\Lambda\backslash G\), \(p:Z\to Y\), and let
+\(R_gF(z)=F(zg)\) denote right translation. Normalize the compact
+fiber to have volume one. Given a piecewise smooth path \(g_t\)
+from \(1\) to \(g\), define
+\[
+ b(g)(z)=\int_{t\mapsto zg_t}p^*\alpha .
+\]
+For a fixed representative of \(z\), the projected path lifts to
+\(X\) with fixed endpoints. Contractibility gives path independence.
+Concatenation gives \(b(gh)=b(g)+R_g b(h)\). Over a compact set of
+endpoints one can use finitely many smooth local families of paths,
+by appending short paths to fixed ones. Their images lie in a compact
+set \(C\subset G\). The resulting integrals have support in the compact
+set \(p^{-1}(\supp\alpha)C^{-1}\). It follows that \(b\) is a continuous
+cocycle for the unitary representation on \(L^2(Z;\R)\).
+
+By property~\((T)\) of \(G\) and the Hilbert fixed point
+characterization \cite{BHV}, there is \(F\in L^2(Z;\R)\) with
+\(b(g)=R_gF-F\). Averaging the identity \(F=R_gF-b(g)\) against a
+smooth compactly supported probability density in \(g\) gives a
+smooth representative, by convolution for the first term and the
+local path formula for the second. For each \(g\) the identity now
+holds everywhere. Since \(K\) is connected, paths in \(K\) give
+\(b(k)=0\). Thus \(F\) descends to \(f\in L^2(Y)\), and differentiation
+along paths gives \(df=\alpha\).
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:A}]
+By duality a nonzero class in \(H_{d-1}(Y;\R)\) gives an \(\alpha\)
+with no compactly supported primitive. Outside a compact smooth
+domain containing its support in the interior, the primitive \(f\)
+just obtained is constant on each of finitely many components. If
+the constants vanished on all components with noncompact closure,
+\(f\) would have compact support. A component with noncompact closure
+on which \(f\) is a nonzero constant has finite volume by square
+integrability. The exterior assertion applies.
+\end{proof}
+
+We will also use the following consequence on every connected cover.
+An open region with smooth compact boundary cannot have infinite
+volume on both sides of the boundary. Otherwise a smooth function
+equal to one inside and zero outside, away from a compact collar,
+would differ by a constant from a square-integrable primitive of its
+differential. No constant works on both sides. This is the separation
+property related to \cite[Corollary~1.2]{W}.
+
+\subsection{The algebraic envelope in the two-ended case}\label{sub:envelope}
+
+Theorem~\ref{thm:A} finds a lattice in a full unipotent radical \(U\).
+It does not say that \(\Lambda\) normalizes \(U\). Instead we
+intersect \(\Lambda\) with the unipotent radical of its algebraic
+envelope. The resulting normal subgroup will be a nontrivial lattice
+in its own Zariski closure. Invariance of its covolume will exclude
+one expanding direction.
+
+\begin{proposition}\label{prop:envelope}
+If \(\vol Y=\infty\) and \(H_{d-1}(Y;\R)\ne0\), then
+\(\Lambda\) is a uniform lattice in \(P^1\) for a proper real
+parabolic \(P\).
+\end{proposition}
+
+\begin{proof}
+Work in the adjoint group. Write
+\[
+ \mathbf A=(\overline{\Lambda}^{\,\Zar})^\circ,\qquad
+ A=\mathbf A(\R)^0,\qquad D=\Lambda\cap A,\qquad
+ \mathbf R=R_u(\mathbf A),\quad R=\mathbf R(\R).
+\]
+Thus \(D\) has finite index in \(\Lambda\) and is Zariski dense in \(\mathbf A\).
+By Theorem~\ref{thm:A} there is a full parabolic radical \(U\)
+with \(\Delta=D\cap U\) uniform in \(U\), so \(U\subset A\).
+If \(\mathbf A=\G\), the theorem of Benoist--Miquel
+\cite[Definition~2.14 and Theorem~2.16 in the preprint]{BM} makes
+\(\Lambda\) a lattice, a contradiction. Indecomposability is
+automatic by real simplicity, and the real points have only finitely
+many components.
+
+\smallskip
+\noindent\emph{A normal lattice.}
+The centralizer of \(\uu\) in \(\g\) lies in \(\uu\).
+Indeed the normalizer is the parabolic Lie algebra, and the Levi
+acts faithfully at Lie algebra level on \(\uu\), as in the proof of
+Lemma~\ref{lem:loss}. More explicitly, in the grading by the sum
+of the omitted simple-root coefficients, the bracket of a Levi
+component with a homogeneous vector has the same degree as that
+vector, while a radical component raises it. Thus centralization
+forces the Levi component to act trivially.
+
+If \(\mathbf A\) were reductive, its Lie algebra would be
+nondegenerate for the Killing form of \(\g\) by the trace argument of
+Lemma~\ref{lem:torus}. Its nonzero orthogonal complement would contain
+a nonzero \(U\)-fixed vector, necessarily in \(\uu\subset\Lie A\),
+a contradiction. Hence \(R\ne1\). Applying the same fixed-vector
+argument to \(\Lie R\) gives \(U\cap R\ne1\).
+
+Let \(\pi:A\to A/R\) be the reductive projection. By the block
+argument in Lemma~\ref{lem:returns}, the identity component of the
+ordinary closure of \(\pi(D)\) is nilpotent. Its Lie algebra is an
+ideal, since its stabilizer under the adjoint action is algebraic and
+contains the Zariski-dense image of \(D\). In a reductive Lie algebra
+a nilpotent ideal is central. Consequently \(\pi(\Delta)\) is discrete.
+Indeed it lies in the unipotent group \(\pi(U)\), which meets the
+center of the reductive group trivially, and an identity neighborhood
+in the closed Lie subgroup \(\overline{\pi(D)}\) lies in its identity
+component. The fiber over the identity coset of
+\[
+             \Delta\backslash U\longrightarrow
+                         \pi(\Delta)\backslash\pi(U)
+\]
+is therefore compact and identifies with
+\((\Delta\cap R)\backslash(U\cap R)\). Indeed, near any point
+of \(U\cap R\) a local lift of this fiber stays in the kernel
+by discreteness of \(\pi(\Delta)\). Thus \(D\cap R\ne1\), since
+\(U\cap R\) is a nontrivial real unipotent group.
+
+Let \(V\) be the real points of the Zariski closure of \(D\cap R\).
+By the Malcev hull theorem \cite[Theorem~2.10]{Rag}, \(D\cap R\)
+is uniform in \(V\). As \(D\) normalizes this lattice, it preserves
+Haar volume on \(V\). Both normalization and the squared determinant
+identity are algebraic. By density,
+\begin{equation}\label{eq:detV}
+ A\subset N_G(V),\qquad
+       |\det(\Ad(a)|_{\Lie V})|=1\quad(a\in A),\qquad \dim V>0 .
+\end{equation}
+
+\smallskip
+\noindent\emph{The missing dimension.}
+The canonical parabolic of \(\mathbf R\) \cite{BT,CF} gives
+\(P=N\rtimes L\) containing \(\Lambda\) and \(A\), with \(R\subseteq N\).
+Indeed \(\Lambda\) normalizes \(\mathbf A\) and hence its radical.
+Here \(N\) is its unipotent radical and \(L\) is a Cartan-stable Levi
+factor. We have \(A\cap N=R\), since the algebraic intersection
+is normal and unipotent. The projection \(J\) of \(A\) to \(L\)
+is the real identity component of a reductive algebraic image,
+hence closed. For a Lie group \(B\) here write \(d(B)\) for
+the dimension of its quotient by a maximal compact subgroup.
+Levi and Cartan decomposition give
+\[
+ d(A)=\dim R+d(J),\qquad d=\dim N+d(L).
+\]
+Indeed a maximal compact of a Levi complement is maximal compact
+in the semidirect product, and the quotient is a product of the
+unipotent group and the symmetric space of the complement.
+
+We claim \(d(J)\le d(L)-1\). Its orbit in \(L/(L\cap K)\) through
+the origin has dimension at least \(d(J)\) by compactness of the
+stabilizer. The orbit is closed since \(J\) is closed and \(L\)
+acts properly. If \(d(J)=d(L)\), the orbit would also be open,
+hence all of the connected space \(L/(L\cap K)\). Choose a central split
+element \(a\) of \(L\) strictly expanding every root space of \(\nn\).
+Transitivity would give \(nak\in A\) for some \(n\in N\) and
+\(k\in L\cap K\). On \(\nn\) all eigenvalues of \(\Ad(nak)\) have
+modulus greater than one. In the grading by omitted roots for \(P\),
+\(n\) is block unitriangular and \(k\) preserves the grading and acts
+orthogonally on the eigenspaces of \(a\). This contradicts \eqref{eq:detV}.
+
+Transfer to the finite cover for \(D\) gives \(H_{d-1}(D;\R)\ne0\).
+A maximal compact subgroup \(K_A<A\) gives a contractible manifold
+\(A/K_A\) on which \(D\) acts freely and properly. Thus
+\[
+ d-1\le d(A)=\dim R+d(J)\le\dim N+d(L)-1=d-1 .
+\]
+It follows that \(R=N\), and \(D\backslash A/K_A\) is compact by
+nonvanishing of ordinary top homology. Hence \(D\) is uniform in
+\(A\), so \(A\) is unimodular. On \(\Lie A/\nn\) the adjoint action
+has determinant one by connectedness and reductivity of \(J\).
+It follows that \(\chi_P|_A=1\). Every element of \(\Lambda\) has a
+positive power in \(D\), giving \(\Lambda\subset P^1\).
+
+Finally, \(P\) acts transitively on \(X\) by Iwasawa decomposition.
+The function \(h(po)=\log\chi_P(p)\) is well defined since
+\(P\cap K\) is compact. A central split one-parameter subgroup
+\(a_t\) of \(L\) with \(h(a_to)=t\) identifies \(X\) with
+\(h^{-1}(0)\times\R\), via \((po,t)\mapsto pa_to\) for \(p\in P^1\).
+In particular \(h^{-1}(0)=P^1/(P\cap K)\) is contractible of dimension
+\(d-1\). Its quotient by \(\Lambda\) again has nonzero ordinary top
+homology and is compact. This proves the proposition.
+\end{proof}
+
+\subsection{Exteriors and local systems}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Assume \(\vol Y=\infty\). The cutoff in the proof of
+Theorem~\ref{thm:A} gives (i)\(\Rightarrow\)(ii), since another
+exterior component has infinite volume. Proposition~\ref{prop:envelope}
+gives (ii)\(\Rightarrow\)(iii). Under (iii), the product coordinates
+above descend to \(F\times\R\), with
+\(F=\Lambda\backslash P^1/(P\cap K)\) compact and connected.
+In these coordinates the volume element is
+\[
+                        e^{-t}\,d\nu_F\,dt
+\]
+up to a constant. Indeed \(P^1=N\rtimes\ker(\chi_P|_L)\) is
+unimodular, and conjugation by \(a_t\) multiplies its Haar measure
+by \(e^t\) on account of the action on \(N\). The displayed density
+therefore comes from left Haar measure on \(P\) after dividing by
+the compact isotropy. This gives exactly two ends with the stated
+volumes, hence (i). Also \(F\) is a closed aspherical
+\((d-1)\)-manifold, so its orientation module detects dimension
+\(d-1\), giving (iv).
+
+It remains to bound the dimension when (i) fails. We use the
+covering and local-coefficient argument of Wu--Peng \cite[\S8]{WP}.
+Each exterior component with noncompact closure has infinite
+volume. There is only one such component by
+the separation property. Absorbing the finitely many relatively
+compact components gives a cofinal family of compact smooth domains
+with connected infinite-volume exterior \(E\).
+
+For each such \(E\) we claim that
+\begin{equation}\label{eq:onto}
+ \pi_1(E)\longrightarrow \pi_1(Y)
+ \quad\text{is surjective}.
+\end{equation}
+Take the connected cover defined by the image subgroup. One lift
+of \(E\) maps homeomorphically onto \(E\). Its boundary is compact
+because the section extends over a boundary collar. If the covering
+had more than one sheet, another component above \(E\) would also
+cover \(E\) and have infinite volume. The compact boundary of the
+first lift would then separate two infinite-volume regions in the
+cover, a contradiction.
+
+Let \(\mathcal E\) be the local system associated with any left
+\(\Z\Lambda\)-module \(M\). Restriction \(H^j(Y;\mathcal E)\to
+H^j(E;\mathcal E)\) is an isomorphism for \(j=0\) and injective for
+\(j=1\). The first statement follows by taking invariants. For the
+second, a crossed homomorphism which becomes principal after
+composition with \eqref{eq:onto} was already principal. This
+description of first cohomology requires no asphericity of \(E\).
+The relative sequence and the direct limit over the domains now give
+\[
+ H^1(Y,E;\mathcal E)=0,\qquad H_c^1(Y;\mathcal E)=0 .
+\]
+Also \(H_c^0(Y;\mathcal E)=0\) by connected noncompactness. Oriented
+duality with local coefficients identifies these last two
+compactly supported groups with \(H_{d-1}(\Lambda;M)\) and
+\(H_d(\Lambda;M)\), respectively. Higher degrees vanish by dimension.
+
+This proves the one-ended alternative and the contrapositive
+of (iv)\(\Rightarrow\)(i).
+\end{proof}
+
+\section{Integral classes in codimension two}\label{sec:integral}
+
+Throughout this section \(r\ge3\) and \(\Lambda\) has infinite
+covolume. Until Section~\ref{sub:permutation} we allow unipotents.
+We follow the idea of exponentiating a real primitive and correcting
+a section by a degree-one cocycle in Xuyang Peng
+\cite[Theorem~3.4 and Proposition~3.5]{XP}. There the estimate on
+a cover of a finite complex yields a summable integral cochain,
+hence one of finite support. On a collapsing manifold an \(L^2\)
+estimate gives no such control at infinity. Instead we obtain
+uniform control on each fixed thick part and retain the prescribed
+trivialization outside a compact set.
+
+\subsection{A smooth primitive with square-integrable derivatives}
+
+Let \(\HH=L^2(\Lambda\backslash G;\C)\) with the unitary right
+translation representation. Its invariant functions are constant,
+and infinite volume gives \(\HH^G=0\). The assertion for the
+\emph{ambient group} in Bader--Sauer \cite[Definition~1.1 and
+Theorem~A]{BS} gives
+\begin{equation}\label{eq:bs}
+ H^2_{\mathrm{cont}}(G;\HH)=0,
+\end{equation}
+since \(2<r\). Their theorem applies directly to connected almost
+simple Lie groups with finite center, in particular to \(\G(\R)^0\).
+It gives ordinary continuous cohomology vanishing, so a cocycle
+has an actual primitive. We use no higher Kazhdan property of
+\(\Lambda\). For related results on lattice cohomology and actions
+see \cite[Theorems~1.13--1.15]{BBBS} and \cite[Theorem~15.1]{XPs}.
+
+We explain the comparison with smooth equivariant forms in the
+precise form needed here. Let \(\Omega^q(X;\HH)\) be the smooth
+Hilbert-valued forms with their smooth compact-open topology and
+diagonal \(G\)-action. In the first-quadrant double complex of
+continuous homogeneous group cochains with these coefficients, one
+differential is exterior differentiation and the other is alternating
+deletion. The two filtrations give
+\begin{equation}\label{eq:est}
+ H^\bullet_{\mathrm{cont}}(G;\HH)
+ \simeq H^\bullet\big(\Omega^*(X;\HH)^G,d\big).
+\end{equation}
+Indeed, for the de Rham differential pass to inhomogeneous group
+cochains, which are arbitrary continuous maps of the group variables.
+Geodesic contraction to \(o\) gives a continuous homotopy of the
+augmented form complex, with no equivariance requirement. This
+leaves the group complex with coefficients in \(\HH\).
+
+For the other filtration take a smooth left \(K\)-invariant compactly
+supported probability density \(q(a)\,da\) for Haar measure on \(G\).
+Set \(q_{gK}(a)=q(g^{-1}a)\). For a homogeneous cochain \(F\) of
+positive degree \(p\) the contraction is
+\[
+ (sF)(g_0,\ldots,g_{p-1})_x
+   =\int_G q_x(a)\,F(a,g_0,\ldots,g_{p-1})_x\,da .
+\]
+In degree zero the same formula with no remaining variables gives
+an invariant form. Equivariance follows from \(q_{hx}(ha)=q_x(a)\).
+The densities and their derivatives have locally uniformly compact
+support in \(a\). Thus the integral is smooth in \(x\) and continuous
+in the other variables in the form topology. Alternating deletion
+gives the contraction identity at each fixed \(x\), leaving exactly
+the invariant form complex. The two contractions need only work in
+their respective directions.
+
+Let \(\omega\) be a smooth compactly supported closed real two-form
+on \(Y\) with lift \(\widetilde\omega\) to \(X\). Define
+\[
+ \Phi_x(v_1,v_2)(\Lambda g)
+   =\widetilde\omega_{gx}(g_*v_1,g_*v_2).
+\]
+This is a smooth equivariant \(\HH\)-valued form. Its coefficients
+have locally uniformly compact support in the frame variable, as
+one sees by lifting \(x\) locally into \(G\) and using compactness
+of \(K\). The formula commutes with exterior differentiation.
+By \eqref{eq:bs} and \eqref{eq:est} there is a smooth equivariant
+primitive \(\Psi\), which we may take real by taking real parts.
+
+Here one must pass from \(L^2\) coefficients to an ordinary form.
+For \(v\in\p=T_oX\), the orbit map of \(\Psi_o(v)\) is
+\(g\mapsto\Psi_{go}(g_*v)\), hence smooth. Its distributional
+derivatives of all orders along infinitesimal right translations
+on \(\Lambda\backslash G\) are in \(L^2\). These fields span the
+tangent spaces. Local Sobolev regularity gives smooth representatives
+for the coefficients of a basis of \(\p\), and their \(K\)-equivariance
+identities now hold pointwise. They define a smooth real one-form
+\(\beta\) on \(Y\) by
+\[
+ \beta_{\Lambda gK}(g_*v)=\Psi_o(v)(\Lambda g)
+\]
+with the quotient differential understood. Equivariance recovers
+\(\Psi\) by the lift formula above. We obtain
+\begin{equation}\label{eq:beta}
+ d\beta=\omega,\qquad \nabla^j\beta\in L^2(Y)\quad(j\ge0).
+\end{equation}
+Indeed, in the moving frame the covariant derivatives are horizontal
+derivatives of the coefficients for the Cartan connection, hence are
+controlled by the indicated right derivatives. Here \(\nabla\) denotes
+the Levi-Civita connection.
+
+For each \(a>0\) it follows that
+\begin{equation}\label{eq:decay}
+ |\beta(y)|\longrightarrow0
+ \quad\text{as \(y\) leaves compact sets with \(\inj_Y(y)\ge a\)} .
+\end{equation}
+Apply the local Sobolev inequality of integer order greater than
+\(d/2\) on balls of a fixed radius less than \(a/2\). They are
+isometric to the same model ball. The derivative norms on the balls
+tend uniformly to zero by the global square integrability in
+\eqref{eq:beta}.
+
+\subsection{The absolute class and a parallel section}\label{sub:parallel}
+
+First, \(H_c^2(Y;\Z)\) is torsion-free. In the one-ended case
+Theorem~\ref{thm:B} and duality give \(H_c^1(Y;\Z/m)=0\) for
+every \(m>1\). The coefficient sequence for multiplication by \(m\)
+then gives injectivity in degree two. In the two-ended case the
+product description gives \(H_c^2(Y;\Z)\simeq H^1(F;\Z)\), which
+is torsion-free. This says nothing by itself about torsion in the
+image of the forgetful map.
+
+An element of \(H_c^2(Y;\Z)\) is represented by a Hermitian line
+bundle \(\LL\) with a specified unit section \(s\) outside a compact
+domain. This follows by relative classification on a compact smooth
+domain and its boundary, using
+\(\mathbb{CP}^{\infty}=K(\Z,2)\), and extending by the given
+trivialization. We use smooth representatives, trivialized on an
+exterior collar. The relative class is \(c_1(\LL,s)\).
+Choose a unitary connection \(\nabla_0\) making \(s\) parallel near
+infinity. Its curvature is \(i\omega\) for a real closed compactly
+supported two-form \(\omega\). With \(\beta\) as in \eqref{eq:beta},
+the unitary connection
+\begin{equation}\label{eq:flat}
+ \nabla^{\LL}=\nabla_0-i\beta
+\end{equation}
+is flat. Flatness still allows torsion in \(c_1(\LL)\). We next
+obtain a global parallel unit section.
+
+Extend \(s\) near infinity to a smooth bounded section \(s_0\) of
+\(\LL\) by a cutoff, allowing zeros in the interior. Then
+\(\nabla^{\LL}s_0\) is square integrable, since it equals
+\(-i\beta s\) near infinity. Trivialize the flat bundle on \(X\)
+by parallel transport. Sections become scalar functions equivariant
+for a unitary character \(\vartheta\) of \(\Lambda\). Pulling back \(s_0\)
+further to \(G\) gives a right \(K\)-invariant function \(u\) with
+\(u(\lambda h)=\vartheta(\lambda)u(h)\).
+
+Although \(u\) need not be square integrable modulo \(\Lambda\),
+the differences \(b(g)=R_gu-u\) belong to the Hilbert space of
+functions with this left equivariance square integrable over a
+fundamental domain. Indeed, for a path \(g_t\) from \(1\) to \(g\),
+integration along \(hg_t K\), Minkowski's integral inequality and
+right invariance of the measure give
+\begin{equation}\label{eq:path}
+ \|R_gu-u\|_2\le
+ \left(\int_0^1 |(g_tK)'|\,dt\right)\|\nabla^{\LL}s_0\|_2 .
+\end{equation}
+The path speed is independent of \(h\), and the fiber measure is
+normalized as in Section~\ref{sub:primitive}. Short paths give
+continuity at the identity and the cocycle identity gives continuity
+everywhere.
+
+Property~\((T)\) yields \(b(g)=R_gv-v\) for a square-integrable
+\(v\) with the same equivariance. Thus \(u-v\) is invariant under
+all right translations as a locally integrable function on \(G\).
+It is constant almost everywhere, for instance by convolution.
+It descends to a parallel section \(w\) with \(s_0-w\in L^2\).
+Its constant norm must be one, since \(|s_0|=1\) near infinity and
+\(Y\) has infinite volume. This also forces the character to be
+trivial. The global section \(w\) trivializes \(\LL\), proving
+\[
+ H_c^2(Y;\Z)\longrightarrow H^2(Y;\Z),\qquad
+ c_1(\LL,s)\longmapsto c_1(\LL)=0
+\]
+over the integers.
+
+\subsection{Restoring the exterior section}\label{sub:restore}
+
+The relative class remembers \(s\). Even a trivial line over a disk
+can have nonzero relative first Chern number when the boundary
+section winds. To represent our given class by a zero locus we must
+restore \(s\) on \emph{all} ends, including their thin regions.
+
+For every \(a>0\) we first have
+\begin{equation}\label{eq:close}
+ |s(y)-w(y)|\longrightarrow0
+ \quad\text{as \(y\) escapes compact sets with \(\inj_Y(y)\ge a\)} .
+\end{equation}
+Indeed, on a ball of fixed radius less than \(a/2\) centered at
+such a point the injectivity radius is at least \(a/2\) by the
+displacement formula. Far enough out, \(s=s_0\) on the ball.
+In a parallel frame the variation of \(s-w\) from the center is
+at most the radius times the supremum of \(|\beta|\) on the ball,
+by \eqref{eq:flat}. This tends to zero by \eqref{eq:decay}.
+Failure of \eqref{eq:close} would give a sequence of disjoint
+balls of fixed volume on which \(|s_0-w|\) is bounded below,
+contradicting \(s_0-w\in L^2\).
+
+Fix \(\eps>0\) and a compact set \(C\subset Y\). Choose a compact
+smooth domain \(D\) containing \(C\) in its interior, large enough
+that outside \(D\) the section \(s\) is defined and \(|s-w|<1\)
+wherever \(\inj_Y\ge\eps\). Take a smooth function
+\(0\le\xi\le1\), zero near \(D\) and one off a larger compact set.
+The section
+\begin{equation}\label{eq:cut}
+ \sigma=(1-\xi)w+\xi s
+\end{equation}
+uses \(w\) alone where \(\xi=0\) and agrees with \(s\) near infinity.
+On the thick part of the transition region,
+\[
+ |\sigma|^2=1-\xi(1-\xi)|s-w|^2>3/4 .
+\]
+Thus all zeros lie in a compact subset of \(\thin\setminus C\).
+Here it is crucial that zeros are allowed in the thin part of
+the transition region. A global nonvanishing section need not
+represent the given trivialization near infinity.
+
+Perturb \(\sigma\) to be transverse to the zero section, with the
+perturbation supported in a relatively compact neighborhood of the
+zeros whose closure lies in \(\thin\setminus C\). By the integral
+Thom class of the oriented real plane bundle underlying \(\LL\),
+the resulting compact oriented zero locus represents the
+Poincar\'e dual of \(c_1(\LL,s)\) in \(Y\). This proves the
+surjectivity in Theorem~\ref{thm:C}.
+
+\subsection{Submodules of permutation modules}\label{sub:permutation}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:C}]
+Now suppose \(\Ad\Lambda\) contains no nonidentity unipotent.
+Since \(d-2>d-r\), Theorem~\ref{thm:E} makes the integral map from
+\(\thin\) in degree \(d-2\) zero for sufficiently small \(\eps\).
+Its surjectivity gives \(H_{d-2}(\Lambda;\Z)=0\).
+
+Every subgroup of \(\Lambda\) still has infinite covolume and has
+no nonidentity adjoint unipotent. Applying the same argument to
+each stabilizer \(\Lambda_s\) of a \(\Lambda\)-set \(S\), Shapiro's
+lemma and the orbit decomposition give
+\[
+ H_{d-2}(\Lambda;\Z[S])
+   \simeq\bigoplus_{[s]\in\Lambda\backslash S}
+                H_{d-2}(\Lambda_s;\Z)=0 .
+\]
+For \(0\to E\to\Z[S]\to Q\to0\) use the exact segment
+\begin{equation}\label{eq:inject}
+ H_{d-1}(\Lambda;Q)\longrightarrow H_{d-2}(\Lambda;E)
+       \longrightarrow H_{d-2}(\Lambda;\Z[S]).
+\end{equation}
+There can be no horospherical lattice in \(\Lambda\), so
+Theorem~\ref{thm:B} kills the left term for every \(Q\).
+The right term vanishes by the preceding computation. This proves
+the assertion for \(E\) in degree \(d-2\). Higher degrees follow
+from Theorem~\ref{thm:B}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:D}]
+An integral Poincar\'e duality group of dimension \(m\) has an
+orientable subgroup \(\Lambda^+\) of index at most two and of the
+same duality dimension. Then \(H_m(\Lambda^+;\Z)\ne0\).
+Theorem~\ref{thm:C} applies to \(\Lambda^+\) with the permutation
+module on a singleton and gives \(m\le d-3\). For \(\Lambda\)
+itself the orientation module detects degree \(m\), while duality
+kills all homology above it. Thus \(\hd_{\Z}\Lambda=m\).
+\end{proof}
+
+\section{A dimension bound from the walls}\label{sec:walls}
+
+The same root system gives a different way to bound dimension when
+the Cartan projections stay away from the walls. Here one can
+dispense with the thin part. For instance, in \(\SL_n(\R)\) every
+block diagonal matrix with two equal positive scalar blocks of
+size one and an \((n-2)\)-dimensional block has a repeated singular value. A group
+with regular limit cone can meet a bounded thickening of this
+subgroup only in finitely many elements.
+
+\begin{proof}[Proof of Theorem~\ref{thm:F}]
+Let \(\beta\) be a restricted root and \(B\in\mathfrak a\) its
+Killing-dual vector. In the connected centralizer of \(B\) remove
+the central split direction \(\R B\). More precisely, take the
+connected subgroup \(H\) whose Lie algebra is the Killing-orthogonal
+complement of \(B\) in the centralizer algebra. This is a closed
+Cartan-stable reductive subgroup. Indeed, the centralizer is an
+almost direct product of its derived group, compact central torus
+and vector group of split central directions. The functional
+pairing with \(B\) vanishes on the first two factors and cuts out
+a hyperplane in the last. A maximal split Lie algebra in \(H\) is
+\(\ker\beta\), and root decomposition gives
+\begin{equation}\label{eq:wall}
+ d(H)=r-1+\sum_{\alpha>0,\ \alpha\perp\beta}m_\alpha=D_\beta .
+\end{equation}
+
+The Cartan projections of \(H\) lie in \(\mathcal W_\beta\) by
+Cartan decomposition in \(H\) and Weyl conjugacy. Thus the escape
+hypothesis gives a proper action of \(\Lambda\) on \(G/H\) by
+the Cartan projection criterion \cite[Theorem~1.1]{K96}.
+
+We recall the dimension argument of Kobayashi
+\cite[Corollary~5.5]{K89}, giving the details for integral homology
+with arbitrary modules. Put \(K_H=K\cap H\) and \(b=\dim(K/K_H)\).
+The space \(\Lambda\backslash G/K_H\) fibers over \(Y\) with closed
+oriented fiber \(K/K_H\). Both compact groups are connected, and
+the structure group \(K\) preserves orientation. It also fibers over
+\(\Lambda\backslash G/H\) with contractible fiber \(H/K_H\), since
+properness and torsion-freeness give a free action on \(G/H\).
+Let \(k=\hd_{\Z}\Lambda\le d\), and choose \(M\) with
+\(H_k(\Lambda;M)\ne0\). For the first fibration with coefficients
+pulled back from \(M\), duality on the connected oriented fiber
+gives \(H_b(K/K_H;M)\simeq H^0(K/K_H;M)\simeq M\), compatibly
+with transport. Thus the term
+\[
+ E^2_{k,b}=H_k(\Lambda;M)
+\]
+survives in the homology spectral sequence. Incoming differentials
+start in base degree greater than \(k\) and outgoing ones land above
+fiber degree \(b\). The second projection induces an isomorphism on
+fundamental groups, so this local system descends to its base. Hence
+\[
+ k+b\le\dim(G/H)=d-d(H)+b .
+\]
+
+Outside type \(A_2\) every root has a perpendicular root, so
+\(D_\beta\ge r\). In rank two this follows from the four or six
+equally spaced root lines. In higher rank each root line is
+Weyl conjugate to the line of an end node of the simple diagram,
+as is seen by considering each root length (in \(BC_r\) take
+the reduced system \(B_r\)). A nonadjacent node gives the desired
+root.
+
+Regularity implies the escape hypothesis for every \(\beta\).
+Indeed, the Cartan projection is proper, and normalizing an
+unbounded sequence within bounded distance of a wall would give
+a nonzero limit on a wall after passage to a subsequence.
+When all walls are avoided in this sense we may choose \(\beta\)
+to improve the bound.
+For rank two other than \(A_2\) there are four or six root lines,
+paired by orthogonality. Take the line of largest total positive
+multiplicity and choose \(\beta\) perpendicular to it. Then
+\(d(H)\ge1+(d-2)/6\) and \(d(H)\ge2\).
+For \(r\ge3\) the following table gives the counts of positive roots
+perpendicular to one root, alongside the totals. In the coordinate
+systems use \(e_1-e_2\) for \(A,D\) and the line of \(e_1\) for
+\(B,C,BC,F_4\).
+\[
+\begin{array}{c|c|c}
+ \text{type or family of roots}&\text{perpendicular}&\text{total}\\ \hline
+ A_r &(r-1)(r-2)/2&r(r+1)/2\\
+ B_r,C_r,BC_r:\ e_i\pm e_j &(r-1)(r-2)&r(r-1)\\
+ B_r,C_r,BC_r:\ e_i\text{ or }2e_i\ \text{(each)}&r-1&r\\
+ D_r &1+(r-2)(r-3)&r(r-1)\\
+ E_6,E_7,E_8&15,30,63&36,63,120\\
+ F_4:\ \text{long, short}&6,3&12,12
+\end{array}
+\]
+For the \(E\)-types the perpendicular subsystems are
+\(A_5,D_6,E_7\), respectively, obtained by deleting from the
+ordinary diagram the nodes adjacent to the extending node in the
+affine diagram (take the highest root). In \(F_4\) the perpendicular
+roots form \(B_3\). Each row retains at least one sixth of every
+indicated family. Multiplicity is constant on each Weyl orbit.
+Hence \(d(H)\ge r-1+(d-r)/6\) and \(d(H)\ge r\).
+
+\smallskip
+\noindent\emph{The remaining rank-two case.}
+A lattice in \(G\) has full limit cone. For any
+nonzero chamber vector \(Z\), recurrence for right translation by
+\(\exp Z\) on \(\Lambda\backslash G\) gives \(n_i\to\infty\) and
+\(\gamma_i\in\Lambda\) with \(\gamma_i g\exp(n_iZ)\) bounded for
+some \(g\). Hence \(\mu(\gamma_i^{-1})=n_iZ+O(1)\).
+Here compact right factors change the Cartan projection by a bounded
+amount, since the metric quotient \(K\backslash X\) is the Euclidean
+closed chamber and \(d_X(go,gco)=d_X(o,co)\). Inversion acts by
+the opposition isometry on the chamber, giving the same assertion
+for compact left factors.
+
+A uniform lattice in \(P^1\) also has full limit cone. Use a maximal
+split torus in \(P\) adapted to \(o\). On the corresponding flat,
+the height \(h\) in Proposition~\ref{prop:envelope} is linear and
+vanishes at \(o\). The Weyl orbit of \(Z\) averages to zero, so for
+each \(t>0\) the connected set \(K\exp(tZ)o\) meets \(h^{-1}(0)\).
+Cocompactness on this level gives \(\gamma_t\in\Lambda\) with
+\(\mu(\gamma_t)=tZ+O(1)\). Take \(Z\) in the closed chamber
+on a Weyl translate of \(\ker\beta\). The bounded errors show that
+escape for this \(\beta\) excludes both lattices in \(G\) and
+case~(iii) of Theorem~\ref{thm:B}. This gives \(d-2=d-r\)
+in type \(A_2\), where \(D_\beta=1\).
+\end{proof}
+
+\section{Examples and limits of the dimension bounds}\label{sec:limits}
+
+\subsection{Infinite covolume alone}
+
+The two-ended alternative of Theorem~\ref{thm:B} occurs even in
+real rank three.
+Consider the rational form
+\[
+ q=x_1^2+x_2^2-3x_3^2-3x_4^2 .
+\]
+It is anisotropic over \(\Q\). Reducing a primitive integral zero
+modulo three first forces \(3\mid x_1,x_2\), then, after division
+by three, \(3\mid x_3,x_4\) as well. By Borel--Harish-Chandra
+\cite[Theorem~12.3(c)]{BHC} and Selberg's lemma \cite{Sel},
+there is a torsion-free uniform lattice \(\Delta<\SO_0(q)\)
+preserving \(\Z^4\).
+
+Adjoin a hyperbolic plane, writing the new form as \(2ab+q(x)\).
+In \(G=\SO_0(3,3)\) the stabilizer of the \(a\)-axis contains
+\(\R^4\rtimes\SO_0(q)\). Explicitly, with \(B_q\) the symmetric
+bilinear form of \(q\), the radical acts by
+\[
+ (a,x,b)\longmapsto
+ \big(a-B_q(x,v)-\tfrac12 bq(v),\,x+bv,\,b\big),
+        \qquad v\in\R^4 .
+\]
+The Levi action on \(v\) is the standard one. Thus
+\(\Gamma=\Z^4\rtimes\Delta\) is discrete and torsion-free and
+contains a lattice in this radical. It has infinite covolume by
+Borel density \cite{BD}, since it preserves a line. The split factor of this parabolic acts on the radical by scalar
+dilations. Its modular kernel therefore contains
+\(\R^4\rtimes\SO_0(q)\) with finite index, and \(\Gamma\) is uniform
+in that kernel. It acts freely, properly and cocompactly on
+\(\R^4\times X_{\SO_0(q)}\) by the affine action on the first
+factor and through \(\Delta\) on the second. The quotient is a
+torus bundle over a closed aspherical four-manifold. Consequently
+\[
+ \hd_{\Z}\Gamma=4+4=8=d-1,\qquad d=3\cdot3=9 .
+\]
+
+\subsection{What the coefficient argument detects}
+
+Put \(k=d-2\). For a quotient \(Q\) of a permutation module the
+continuation of \eqref{eq:inject} sends \(H_k(\Lambda;Q)\) into
+\(H_{k-1}(\Lambda;E)\). We have no vanishing for this last group.
+Nor does a surjection on fundamental groups as in \eqref{eq:onto}
+alone suffice in the next degree of the relative sequence. For
+example, a surjection from the free group of rank three to \(\Z^2\)
+induces a map on integral cohomology which is not surjective in
+degree one and kills the nonzero group in degree two.
+
+An elementary group illustrates why even testing every subgroup
+by ordinary integral homology does not repair the first argument.
+Let \(A=\Z[1/3]\) additively and let \(B=A\rtimes_3\Z\), with the
+generator acting by multiplication by three. For \(J\le B\) put
+\(A'=J\cap A\). This is a directed union of cyclic groups, so its
+homology above degree one vanishes for every module by the bar
+complex. If \(J\) projects onto \(m\Z\), \(m>0\), the only possible
+degree-two term in the homology spectral sequence of the extension
+with constant integral coefficients is
+\[
+ H_1(m\Z;A')=\ker(3^m-1:A'\to A')=0 .
+\]
+The zero-image case is immediate. On the other hand,
+\(A/2A=\mathbb F_2\) with trivial action, so the same spectral
+sequence gives \(H_2(B;\mathbb F_2)=\mathbb F_2\). There are no
+possible differentials at this term. The upper bound for all
+modules gives \(\hd_{\Z}B=2\).
+
+For any \(k\ge2\) put \(B_k=B\times\Z^{k-2}\). Project a subgroup
+to the second factor. The kernel is a subgroup of \(B\), and the
+image is free abelian of rank at most \(k-2\). In total degree \(k\)
+the only possible term for integral homology uses degree two of
+the kernel, hence vanishes. In contrast, the field K\"unneth formula
+and the all-module upper bound from the extension give
+\[
+ H_k(B_k;\mathbb F_2)\ne0,\qquad \hd_{\Z}B_k=k .
+\]
+Shapiro's lemma and \eqref{eq:inject} with degree \(k\) still give
+vanishing for every submodule of an integral permutation module.
+This is a counterexample to the abstract coefficient inference
+only. It gives no counterexample in the Lie group setting.
+
+\subsection{The bound for duality groups and the affine question}
+
+For \(G=\SO_0(4,3)\) we have \(r=3\) and \(d=12\).
+Corollary~\ref{cor:D} is sharp in this group without a density
+assumption. In the stabilizer \(\SO_0(3,3)\) of a positive unit
+vector take a torsion-free uniform lattice. For existence, the form
+with diagonal
+\[
+ (1,1,1,-\sqrt2,-\sqrt2,-\sqrt2)
+\]
+over \(\Q(\sqrt2)\) is anisotropic because its conjugate is positive
+definite. Restriction of scalars and
+\cite[Theorem~12.3(c) and Corollary~12.4]{BHC} give a uniform
+arithmetic lattice with compact second real factor. Project away
+that factor and pass to a torsion-free subgroup of finite index in
+the identity component by \cite{Sel}. Compactness of the second
+factor makes the projection proper, so the projected group is
+discrete and uniform in the first factor.
+
+Uniformity in \(\SO_0(3,3)\) excludes nonidentity unipotents.
+Indeed their conjugates could be contracted to the identity, whereas
+compactness gives a common identity neighborhood avoiding all
+nontrivial elements of conjugate lattices. An adjoint unipotent in
+the ambient group would also be unipotent in the standard
+representation by Jordan decomposition and faithfulness of the
+adjoint representation in odd orthogonal dimension. The lattice
+has infinite covolume in \(G\) by Borel density, since it fixes a
+vector. It is the group of a closed aspherical manifold of dimension
+\(3\cdot3=9=d-3\).
+
+For a torsion-free discrete subgroup of infinite covolume with
+Zariski-dense adjoint image in this \(G\), Theorem~\ref{thm:B}
+gives the upper bound \(10\). To place this in the setting of
+Abels--Margulis--Soifer \cite[\S8, Problem~1]{AMS}, suppose there
+were a crystallographic affine action on \(\R^7\) with linear part
+Zariski dense in \(\SO(4,3)\). We recall why the reduction in
+Wu--Peng \cite[\S2]{WP} applies to this standard module.
+
+A compact quotient and proper discontinuity give finite generation
+by the overlap graph of translates of a sufficiently large ball.
+After passage to finite index we may assume the affine group is
+torsion-free and its linear image is in the identity component.
+Density persists by algebraic connectedness. The translations span
+an invariant subspace. By irreducibility a nonzero span would give
+a full translation lattice, and translating images of the origin
+back into a compact fundamental parallelepiped would make the linear
+image finite by properness. Thus the linear projection is injective.
+
+To see discreteness, fix a Zassenhaus neighborhood in the affine
+group. A finite list of linear images sufficiently close to the
+identity has affine lifts simultaneously conjugate into this
+neighborhood by a homothety shrinking the translations. Hence the
+list generates a nilpotent group of uniformly bounded class. The
+commutator identities pass to the ordinary closure of the linear
+image near the identity, so its identity component is nilpotent.
+Its Lie algebra is invariant under the dense adjoint image in the
+Zariski topology, hence is an ideal. Simplicity makes it zero.
+The closed subgroup theorem gives discreteness.
+
+The resulting group is an integral Poincar\'e duality group of
+cohomological dimension seven, since the compact affine quotient
+is aspherical. A uniform lattice would have
+cohomological dimension \(12\), and a nonuniform lattice of
+rational rank \(q\le3\) would have cohomological dimension \(12-q\ge9\) by \cite{BSe} and \cite[\S1.1]{CMW}.
+For an infinite-covolume group, however, even the proposed upper
+bound \(d-r=9\) allows degree seven. The extra vanishing in
+Theorem~\ref{thm:C} starts in degree ten under its additional
+hypothesis. Theorem~\ref{thm:F} imposes a further necessary
+condition on the Cartan projections.
+Write them as \(x_1\ge x_2\ge x_3\ge0\) in the standard coordinates
+of split \(B_3\). For the short root \(e_3\), the perpendicular
+subsystem is \(B_2\), so \(D_{e_3}=2+4=6\). If \(x_3\) tended to
+infinity off finite sets, Theorem~\ref{thm:F} would give
+\(7\le12-6=6\). Thus any such affine example must have a sequence
+of distinct linear parts with bounded \(x_3\). The dimension
+argument leaves this case unresolved.
+
+\paragraph{Scope of the computations.}
+The accompanying script tests five noncommutative words through
+degree six, the index and transverse coordinates in the Heisenberg
+example, and the root counts for \(2{,}958\) parabolic choices and
+\(1{,}172\) positive roots as wall normals in \(38\) systems of specified
+type and rank. It also examines \(430\) nonempty closed positive-root
+subsets in six split systems. These finite checks count individual
+roots. The denominator argument, arbitrary root multiplicities and
+the geometric and homological conclusions rely on the proofs above.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\clearpage
+\begingroup
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{0.42em plus 0.1em minus 0.1em}
+
+\bibitem{AMS}
+H.~Abels, G.~A. Margulis and G.~A. Soifer,
+\emph{The Auslander conjecture for dimension less than 7 (RF)},
+\arxiv{2011.12788}, 2020.
+
+\bibitem{BBBS}
+Saar Bader, Shaked Bader, U.~Bader and R.~Sauer,
+\emph{Fixed point properties and cohomology of Banach representations
+of arithmetic groups}, \arxiv{2609.24951v2}, 2026.
+
+\bibitem{BS}
+U.~Bader and R.~Sauer,
+\emph{Higher Kazhdan property and unitary cohomology of arithmetic groups},
+\arxiv{2308.06517v3}, 2026.
+
+\bibitem{BHV}
+B.~Bekka, P.~de la Harpe and A.~Valette,
+\paper{10.1017/CBO9780511542749}{Kazhdan's Property \((T)\)},
+New Mathematical Monographs 11, Cambridge University Press, Cambridge, 2008.
+
+\bibitem{BM}
+Y.~Benoist and S.~Miquel,
+\paper{10.1215/00127094-2019-0082}{Arithmeticity of discrete subgroups
+containing horospherical lattices},
+Duke Math. J. \textbf{169} (2020), no.~8, 1485--1539.
+Numbering as in \arxiv{1805.00045}.
+
+\bibitem{BO}
+J.~Berndt and C.~Olmos,
+\paper{10.1515/crelle-2015-0060}{On the index of symmetric spaces},
+J. Reine Angew. Math. \textbf{737} (2018), 33--48.
+
+\bibitem{BD}
+A.~Borel,
+\paper{10.2307/1970150}{Density properties for certain subgroups of
+semi-simple groups without compact components},
+Ann. of Math. (2) \textbf{72} (1960), no.~1, 179--188.
+
+\bibitem{BHC}
+A.~Borel and Harish-Chandra,
+\paper{10.2307/1970210}{Arithmetic subgroups of algebraic groups},
+Ann. of Math. (2) \textbf{75} (1962), no.~3, 485--535.
+
+\bibitem{BSe}
+A.~Borel and J.-P.~Serre,
+\paper{10.1007/BF02566134}{Corners and arithmetic groups},
+Comment. Math. Helv. \textbf{48} (1973), no.~1, 436--491.
+
+\bibitem{BT}
+A.~Borel and J.~Tits,
+\paper{10.1007/BF01404653}{\'El\'ements unipotents et sous-groupes
+paraboliques de groupes r\'eductifs. I},
+Invent. Math. \textbf{12} (1971), no.~2, 95--104.
+
+\bibitem{BZ}
+C.~D. Buenger and C.~Zheng,
+\paper{10.1017/etds.2015.43}{Non-divergence of unipotent flows on
+quotients of rank-one semisimple groups},
+Ergodic Theory Dynam. Systems \textbf{37} (2017), no.~1, 103--128.
+Numbering as in \arxiv{1408.2591}.
+
+\bibitem{Flow}
+C.~Connell, D.~B. McReynolds and S.~Wang,
+\emph{The natural flow and the critical exponent},
+Geom. Topol., to appear, \arxiv{2302.12665v4}.
+
+\bibitem{CMW}
+C.~Connell, D.~B. McReynolds and S.~Wang,
+\emph{Homological dimension of discrete subgroups in higher rank
+simple Lie groups}, \arxiv{2504.18923v2}, 2026.
+
+\bibitem{CF}
+B.~Conrad, \href{https://math.stanford.edu/~conrad/249BW16Page/handouts/AMSalggroups2.pdf\#page=177}{\emph{Reductive Groups over Fields}},
+lecture notes by T.~Feng, 2020, Appendix D, pp.~177--178.
+
+\bibitem{FG}
+M.~Fr\k{a}czyk and T.~Gelander,
+\paper{10.4007/annals.2023.197.1.6}{Infinite volume and infinite
+injectivity radius}, Ann. of Math. (2) \textbf{197} (2023), no.~1, 389--421.
+
+\bibitem{FL}
+M.~Fr\k{a}czyk and B.~Lowe,
+\emph{Minimal submanifolds and waists of locally symmetric spaces},
+\arxiv{2609.40200}, 2026.
+
+\bibitem{Gar}
+Dominique Garmier,
+\href{https://github.com/dominiquegarmier/math/blob/b313bec206bc7367f81896d2aa0da996e34015e2/Math/Dynamics/Ergodic/Nondivergence/Uniform.lean\#L27-L54}{\emph{Uniform nondivergence for unipotent flows on linear homogeneous spaces}},
+\texttt{Uniform.lean}, in \texttt{dominiquegarmier/math},
+\href{https://github.com/dominiquegarmier/math/commit/b313bec206bc7367f81896d2aa0da996e34015e2}{December 14, 2026}.
+
+\bibitem{JLW}
+L.~Ji, P.~Li and J.~Wang,
+\paper{10.1515/crelle.2009.048}{Ends of locally symmetric spaces with
+maximal bottom spectrum}, J. Reine Angew. Math. \textbf{632} (2009), 1--35.
+
+\bibitem{KM}
+D.~Y. Kleinbock and G.~A. Margulis,
+\paper{10.2307/120997}{Flows on homogeneous spaces and Diophantine
+approximation on manifolds}, Ann. of Math. (2) \textbf{148} (1998),
+no.~1, 339--360.
+
+\bibitem{K89}
+T.~Kobayashi,
+\paper{10.1007/BF01443517}{Proper action on a homogeneous space of
+reductive type}, Math. Ann. \textbf{285} (1989), no.~2, 249--263.
+
+\bibitem{K96}
+T.~Kobayashi,
+\paper{10.5802/jolt.102}{Criterion for proper actions on homogeneous
+spaces of reductive groups}, J. Lie Theory \textbf{6} (1996),
+no.~2, 147--163.
+
+\bibitem{XP}
+Xuyang Peng,
+\emph{Integral expansion and waist inequalities on covers of higher-rank
+locally symmetric spaces},
+\href{https://hexagonmath.org/2612.03171v1}{hexagon:2612.03171v1}, 2026.
+
+\bibitem{XPs}
+Xuyang Peng, \emph{Spectral transfer and rigidity of higher-rank lattices},
+\href{https://hexagonmath.org/2612.03169v1}{hexagon:2612.03169v1}, 2026.
+
+\bibitem{Rag}
+M.~S. Raghunathan,
+\paper{10.1007/978-3-642-86426-1}{Discrete Subgroups of Lie Groups},
+Ergebnisse der Mathematik und ihrer Grenzgebiete 68, Springer, Berlin, 1972.
+
+\bibitem{Sel}
+A.~Selberg,
+\href{https://mathweb.tifr.res.in/Documents/Publications/Studies/Function_Theory.pdf\#page=170}{\emph{On discontinuous groups in higher-dimensional symmetric spaces}},
+in \emph{Contributions to Function Theory}, Tata Institute of Fundamental
+Research, Bombay, 1960, 147--164.
+
+\bibitem{XW}
+X.~Wang,
+\href{https://github.com/xiiaowang/xiiaowang.github.io/blob/e85ecff37414a5e5148d6da4a91468f336ca03ba/assets/main.pdf}{\emph{Kazhdan's Property \((T)\) and structure theorem for locally symmetric spaces}},
+author's manuscript.
+
+\bibitem{W}
+K.~Wr\'obel, \emph{Infinite volume ends of quotient graphs and homogeneous
+spaces}, \arxiv{2411.19776}, 2024, revised 2025.
+
+\bibitem{WP}
+P.~Wu and Q.~Peng, \emph{The split \(G_2\) case of Auslander's conjecture
+and homological dimension in real rank two}, 2026,
+\href{https://doi.org/10.5281/zenodo.25671020}{doi:10.5281/zenodo.25671020}.
+
+\end{thebibliography}
+\endgroup
+\end{document}
